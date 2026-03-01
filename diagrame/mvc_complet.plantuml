@@ -1,0 +1,93 @@
+@startuml
+
+title Diagramme UML – Architecture MVC – Application Parcoursup
+
+' =========================
+' MODEL (Bleu)
+' =========================
+package "Model" #LightBlue {
+
+  class Formation #LightBlue {
+    +id
+    +nom
+    +etablissement
+    +ville
+    +latitude
+    +longitude
+    +admissionData
+    +profilAdmis
+    +historique
+  }
+
+  class ApiService #LightBlue {
+    +searchFormations(query)
+    +getFormationDetails(id)
+  }
+
+  class FormationRepository #LightBlue {
+    +getFormations(query)
+    +getFormationById(id)
+  }
+
+  class Store #LightBlue {
+    +selectedFormations[]
+    +addFormation(f)
+    +removeFormation(f)
+    +saveLocal()
+    +loadLocal()
+  }
+}
+
+' =========================
+' CONTROLLER (Orange)
+' =========================
+package "Controller" #Orange {
+
+  class SearchController #Orange {
+    +handleSearch(query)
+  }
+
+  class FormationController #Orange {
+    +loadDetails(id)
+  }
+
+  class CompareController #Orange {
+    +addToCompare(id)
+    +removeFromCompare(id)
+    +estimateChance(serie, moyenne)
+  }
+}
+
+' =========================
+' VIEW (Vert)
+' =========================
+package "View (Riot.js)" #LightGreen {
+
+  class SearchBar #LightGreen
+  class ResultsList #LightGreen
+  class MapComponent #LightGreen
+  class FormationDetailsView #LightGreen
+  class CompareView #LightGreen
+  class ChanceEstimatorView #LightGreen
+}
+
+' =========================
+' Relations
+' =========================
+
+SearchBar --> SearchController
+ResultsList --> SearchController
+FormationDetailsView --> FormationController
+CompareView --> CompareController
+ChanceEstimatorView --> CompareController
+
+SearchController --> FormationRepository
+FormationController --> FormationRepository
+CompareController --> Store
+
+FormationRepository --> ApiService
+FormationRepository --> Formation
+
+Store --> Formation
+
+@enduml
