@@ -77,7 +77,7 @@ Les données reçues sont transformées afin d’être adaptées au modèle util
 ## Déploiement
 
 URL du projet :  
-http://dwarves.iut-fbleau.fr/~diallo/parcoursup
+http://dwarves.iut-fbleau.fr/~dialloa/parcoursup
 
 Le dépôt Git contient l’ensemble des sources du projet.
 
