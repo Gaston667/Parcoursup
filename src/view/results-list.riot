@@ -9,6 +9,7 @@
           <th>Ville (dpt)</th>
           <th>Moyenne</th>
           <th>Selectivite</th>
+          <th>Carte</th>
         </tr>
       </thead>
 
@@ -31,6 +32,9 @@
               </div>
             </div>
           </td>
+          <td>
+            <button onclick={(e) => _locate(e, item)}>Voir sur carte</button>
+          </td>
         </tr>
       </tbody>
     </table>
@@ -38,6 +42,13 @@
 
   <script>
     export default {
+      _locate(e, item) {
+        e.stopPropagation();
+        if (this.props.onLocate) {
+          this.props.onLocate(item);
+        }
+      },
+
       _open(item) {
         if (item.lien_form_psup) {
           window.open(item.lien_form_psup, "_blank");
