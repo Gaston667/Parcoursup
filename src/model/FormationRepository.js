@@ -1,13 +1,16 @@
 import ApiService from "./ApiService.js";
 
 export default {
-  async getFormations(query) {
+  async getFormations(query, offset = 0, limit = 20) {
     const cleanedQuery = (query || "").trim();
 
     if (!cleanedQuery) {
-      return [];
+      return {
+        results: [],
+        totalCount: 0
+      };
     }
 
-    return await ApiService.searchFormations(cleanedQuery);
+    return await ApiService.searchFormations(cleanedQuery, offset, limit);
   }
 };

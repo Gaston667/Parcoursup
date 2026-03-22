@@ -1,35 +1,112 @@
 <search-bar>
   <div>
-    <!-- vient du parent -->
     <h3>{ props.title }</h3>
 
-    <!-- Quand le formulaire est soumis, Riot appelle la méthode _research -->
     <form onsubmit={_research}>
       <input type="text" placeholder="Rechercher une formation" />
       <button type="submit">Rechercher</button>
     </form>
 
-    
     <p if={state.message}>
-      {state.message} : {state.results.length} resultats
+      {state.message} : {state.results.length} resultats sur {state.totalCount}
     </p>
-    <!--  je passe les résultats au composant enfant  -->
-    <results-list if={state.results.length} results={state.results}></results-list>
-  </div>
 
+    <results-list if={state.results.length} results={state.results}></results-list>
+
+    <p if={state.loading}>Chargement...</p>
+    <p if={state.hasMore && !state.loading}>Descendez pour afficher plus de formations.</p>
+  </div>
 
   <script>
     export default {
       state: {
-        message: "", 
-        results: []
+        message: "",
+        results: [],
+        totalCount: 0,
+        loading: false,
+        hasMore: false
       },
 
+      // Fn pour gérer le scroll 
+      onMounted() {
+        this._scrollHandler = () => this._handleScroll();
+        window.addEventListener("scroll", this._scrollHandler);
+      },
+
+      // Retirer l'ecouteur du scroll
+      onBeforeUnmount() {
+        window.removeEventListener("scroll", this._scrollHandler);
+      },
+
+      // Fn principale pour la recherche
       async _research(e) {
         e.preventDefault();
-        const query = this.$("input").value;
-        const results = await this.props.onSearch(query); // fn passe par le parent
-        this.update({ message: query, results: results });
+        const query = this.$("input").value.trim();
+
+        if (!query) {
+          this.update({
+            message: "",
+            results: [],
+            totalCount: 0,
+            loading: false,
+            hasMore: false
+          });
+          return;
+        }
+
+        this.update({
+          message: query,
+          results: [],
+          totalCount: 0,
+          loading: true,
+          hasMore: false
+        });
+
+        const data = await this.props.onSearch(query, 0, 20);
+
+        this.update({
+          message: query,
+          results: data.results,
+          totalCount: data.totalCount,
+          loading: false,
+          hasMore: data.results.length < data.totalCount
+        });
+      },
+
+      // Fonction pour charger plus de résultats lors du scroll
+      async _loadMore() {
+        if (this.state.loading || !this.state.hasMore) {
+          return;
+        }
+
+        this.update({ loading: true });
+
+        const data = await this.props.onSearch(
+          this.state.message,
+          this.state.results.length,
+          20
+        );
+
+        const mergedResults = [...this.state.results, ...data.results];
+
+        this.update({
+          results: mergedResults,
+          totalCount: data.totalCount,
+          loading: false,
+          hasMore: mergedResults.length < data.totalCount
+        });
+      },
+
+
+      // ecouteur de scoll
+      _handleScroll() {
+        // fenetre + position du scroll  >= hauteur total de page - marge de 200px
+        const nearBottom =
+          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 200;
+
+        if (nearBottom) {
+          this._loadMore();
+        }
       }
     }
   </script>

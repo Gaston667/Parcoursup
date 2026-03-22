@@ -13,7 +13,11 @@
       </thead>
 
       <tbody>
-        <tr each={item in props.results}>
+        <tr
+          each={item in props.results}
+          class={item.lien_form_psup ? "clickable" : ""}
+          onclick={() => _open(item)}
+        >
           <td>{item.g_ea_lib_vx || "—"}</td>
           <td class="name">{item.lib_for_voe_ins || "—"}</td>
           <td>{item.fili || "—"}</td>
@@ -31,4 +35,14 @@
       </tbody>
     </table>
   </div>
+
+  <script>
+    export default {
+      _open(item) {
+        if (item.lien_form_psup) {
+          window.open(item.lien_form_psup, "_blank");
+        }
+      }
+    }
+  </script>
 </results-list>
