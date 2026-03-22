@@ -27,7 +27,10 @@
             <div class="selectivite">
               <span>{item.taux_acces_ens || 0}%</span>
               <div class="bar">
-                <div class="fill" style="width:{item.taux_acces_ens || 0}%"></div>
+                <div
+                  class="fill"
+                  style="width:{item.taux_acces_ens || 0}%; background-color:{props.getSelectivityColor ? props.getSelectivityColor(item.taux_acces_ens) : '#f08c00'}"
+                ></div>
               </div>
             </div>
           </td>

@@ -24,6 +24,7 @@
     <results-list
       if={state.results.length}
       results={state.results}
+      getSelectivityColor={props.getSelectivityColor}
     ></results-list>
 
     <p if={state.loading}>Chargement...</p>

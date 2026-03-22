@@ -1,8 +1,10 @@
 import SearchController from "./SearchController.js";
+import Utils from "./utils/Utils.js";
 
 await riot.compile();
 
 riot.mount("search-bar", {
   title: "Open Data Parcoursup",
-  onSearch: SearchController.handleSearch
+  onSearch: SearchController.handleSearch,
+  getSelectivityColor: Utils.getSelectivityColor
 });
