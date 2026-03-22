@@ -1,6 +1,20 @@
 @startuml
 
-title Diagramme UML – Architecture MVC – Application Parcoursup
+title Diagramme UML - Architecture MVC - Application Parcoursup
+
+' =========================
+' BOOTSTRAP / UTILS
+' =========================
+package "Bootstrap / Utils" #F5F5F5 {
+
+  class Main #F5F5F5 {
+    +mount()
+  }
+
+  class Utils #F5F5F5 {
+    +getSelectivityColor(percentage)
+  }
+}
 
 ' =========================
 ' MODEL (Bleu)
@@ -20,12 +34,12 @@ package "Model" #LightBlue {
   }
 
   class ApiService #LightBlue {
-    +searchFormations(query)
+    +searchFormations(query, offset, limit)
     +getFormationDetails(id)
   }
 
   class FormationRepository #LightBlue {
-    +getFormations(query)
+    +getFormations(query, offset, limit)
     +getFormationById(id)
   }
 
@@ -44,7 +58,7 @@ package "Model" #LightBlue {
 package "Controller" #Orange {
 
   class SearchController #Orange {
-    +handleSearch(query)
+    +handleSearch(query, offset, limit)
   }
 
   class FormationController #Orange {
@@ -68,18 +82,23 @@ package "View (Riot.js)" #LightGreen {
   class MapComponent #LightGreen
   class FormationDetailsView #LightGreen
   class CompareView #LightGreen
-  class ChanceEstimatorView #LightGreen
 }
 
 ' =========================
 ' Relations
 ' =========================
 
-SearchBar --> SearchController
-ResultsList --> SearchController
+Main --> SearchBar : mount + props
+Main --> Utils
+
+SearchBar --> SearchController : onSearch()
+SearchBar --> ResultsList : props.results
+SearchBar --> MapComponent : props.results
+
+ResultsList --> Utils : getSelectivityColor()
+
 FormationDetailsView --> FormationController
 CompareView --> CompareController
-ChanceEstimatorView --> CompareController
 
 SearchController --> FormationRepository
 FormationController --> FormationRepository
