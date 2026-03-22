@@ -2,26 +2,26 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Open Data Parcoursup</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" href="src/css/style.css" />
   <script src="https://unpkg.com/riot@10.1.2/riot+compiler.min.js"></script>
-
-  <script src="src/view/App.riot" type="riot"></script>
-  <script src="src/view/SearchBar.riot" type="riot"></script>
-
+  <script src="src/model/ApiService.js"></script>
+  <script src="src/controller/SearchController.js"></script>
+  <script src="src/view/results-list.riot" type="riot"></script>
+  <script src="src/view/search-bar.riot" type="riot"></script>
 
 </head>
 
 <body>
     <search-bar></search-bar>
-  <app></app>
+ </body>
 
   <script>
     riot.compile().then(() => { 
-      riot.mount('search-bar')
-      riot.mount('app');
-    })
+      riot.mount('search-bar',{
+        title : " Open Data Parcoursup"
+      })
+    });
   </script>
-</body>
 </html>
