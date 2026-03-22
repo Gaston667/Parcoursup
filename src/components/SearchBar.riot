@@ -8,18 +8,16 @@
     </from>
 
     <script>
-    // j'importe le controleur
-    importe SearchController from '../SearchController.js';
-        export default{
-            // je cree une méthode pour gérer la soumission du formulaire
-            search(event){
-                event.preventDefault();
-                // je recupere la valeur du premier input du composant
-                const query = this.$('input').value.trim();
-                
-                SearchController.handleSearch(query); 
+        importe SearchController from '../SearchController.js';
+            export default{
+                // je cree une méthode pour gérer la soumission du formulaire
+                search(event){
+                    event.preventDefault();
+                    const query = this.$('input').value.trim();
+                    
+                    SearchController.handleSearch(query); 
+                }
             }
-        }
     </script>
 
 </search-bar>

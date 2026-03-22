@@ -6,22 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" href="src/css/style.css" />
   <script src="https://unpkg.com/riot@10.1.2/riot+compiler.min.js"></script>
-  <script src="src/model/ApiService.js"></script>
-  <script src="src/controller/SearchController.js"></script>
   <script src="src/view/results-list.riot" type="riot"></script>
   <script src="src/view/search-bar.riot" type="riot"></script>
-
 </head>
 
 <body>
-    <search-bar></search-bar>
- </body>
-
-  <script>
-    riot.compile().then(() => { 
-      riot.mount('search-bar',{
-        title : " Open Data Parcoursup"
-      })
-    });
-  </script>
+  <search-bar></search-bar>
+  <script type="module" src="src/main.js"></script>
+</body>
 </html>
