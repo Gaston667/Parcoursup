@@ -4,8 +4,8 @@ export default {
   async searchFormations(query) {
     // construction de l'url de requete avec le parametre de recherche
     const where = encodeURIComponent(`lib_for_voe_ins like "%${query}%"`);
-    console.log(where);
     const requestUrl = `${url}?limit=20&where=${where}`;
+    console.log(requestUrl);
     const response = await fetch(requestUrl);
 
     // Recuperation des donnees de l'API et extraction des resultats
