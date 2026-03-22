@@ -1,6 +1,6 @@
 <search-bar>
   <div>
-    <!-- props.title vient de riot.mount(...), dans main.js -->
+    <!-- vient du parent -->
     <h3>{ props.title }</h3>
 
     <!-- Quand le formulaire est soumis, Riot appelle la méthode _research -->
@@ -26,16 +26,9 @@
       },
 
       async _research(e) {
-        // Empeche le rechargement classique de la page par le formulaire
         e.preventDefault();
-
-        // Recupere la valeur tapee dans l'input
         const query = this.$("input").value;
-
-        // Appelle la fonction de recherche transmise par le parent au montage
-        const results = await this.props.onSearch(query);
-
-        // Met a jour l'etat du composant puis Riot re-affiche automatiquement
+        const results = await this.props.onSearch(query); // fn passe par le parent
         this.update({ message: query, results: results });
       }
     }

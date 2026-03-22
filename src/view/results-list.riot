@@ -3,26 +3,27 @@
     <table>
       <thead>
         <tr>
-          <th>Nom</th>
-          <th>Filière</th>
-          <th>Ville</th>
-          <th>Dpt</th>
+          <th>Etablissement</th>
+          <th>Nom de la formation</th>
+          <th>Filiere</th>
+          <th>Ville (dpt)</th>
           <th>Moyenne</th>
+          <th>Selectivite</th>
         </tr>
       </thead>
 
       <tbody>
         <tr each={item in props.results}>
-          <td class="name">{item.lib_comp_voe_ins}</td>
-          <td>{item.lib_for_voe_ins || "—"}</td>
-          <td>{item.ville_etab || "—"}</td>
-          <td>{item.dep || "—"}</td>
-          <td>{item.moyenne || "—"}</td>
+          <td>{item.g_ea_lib_vx || "—"}</td>
+          <td class="name">{item.lib_for_voe_ins || "—"}</td>
+          <td>{item.fili || "—"}</td>
+          <td>{item.ville_etab || "—"} ({item.dep || "—"})</td>
+          <td>Non disponible</td>
           <td>
-               <div class="selectivite">
-              <span>{Math.round(item.ran_grp1/item.capa_fin) || 0}%</span>
+            <div class="selectivite">
+              <span>{item.taux_acces_ens || 0}%</span>
               <div class="bar">
-                <div class="fill" style="width:{item.ran_grp1/item.capa_fin || 0}%"></div>
+                <div class="fill" style="width:{item.taux_acces_ens || 0}%"></div>
               </div>
             </div>
           </td>
