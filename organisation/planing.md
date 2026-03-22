@@ -1,7 +1,11 @@
 # Planning des Sprints – Projet Parcoursup (Architecture MVC)
 
----
-🟥🟨
+## Legende
+
+Statut :
+🟥 Pas commence
+🟨 En cours
+🟩 Termine
 # Sprint 1 — 8 mars 2025 -> 14 mars 2025
 
 ## Objectif du sprint
@@ -13,7 +17,7 @@ EPIC concernés :
 
 | US   | Fichiers concernés | Statut | Membre |
 |------|--------------------|--------|--------|
-| US1  | SearchBar.riot, SearchController.js | 🟨 | D |
+| US1  | SearchBar.riot, SearchController.js | 🟩 | D |
 | US2  | ResultsList.riot | 🟨 | D |
 | US11 | ApiService.js | 🟨 | D |
 | US13 | FormationRepository.js, Formation.js | 🟥 | A |
