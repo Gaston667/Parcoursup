@@ -1,0 +1,43 @@
+
+<search-bar>
+  <div>
+    <h3>{ props.title }</h3>
+    
+    <form onsubmit={_research}>
+      <input type="text" placeholder="Rechercher une formation"/>
+    </form>
+  
+
+    <h4 if={state.message}>
+      {state.message} : {state.results.length} résultats;
+      <results-list results={state.results}></results-list>
+    </h4>
+
+    
+  </div>
+
+  <script>
+    export default {
+        state:{
+            message: "",
+            results: [],
+        },
+      
+      async _research(e) {
+        e.preventDefault();
+        const query = this.$('input').value;
+        const results = await window.SearchController.recherche(query);
+        this.update({message: query,results: results});
+      }
+    }
+  </script>
+</search-bar>
+
+
+
+
+
+
+
+
+

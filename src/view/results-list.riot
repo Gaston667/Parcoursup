@@ -1,0 +1,33 @@
+<results-list>
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Filière</th>
+          <th>Ville</th>
+          <th>Dpt</th>
+          <th>Moyenne</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr each={item in props.results}>
+          <td class="name">{item.lib_comp_voe_ins}</td>
+          <td>{item.lib_for_voe_ins || "—"}</td>
+          <td>{item.ville_etab || "—"}</td>
+          <td>{item.dep || "—"}</td>
+          <td>{item.moyenne || "—"}</td>
+          <td>
+               <div class="selectivite">
+              <span>{Math.round(item.ran_grp1/item.capa_fin) || 0}%</span>
+              <div class="bar">
+                <div class="fill" style="width:{item.ran_grp1/item.capa_fin || 0}%"></div>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</results-list>
