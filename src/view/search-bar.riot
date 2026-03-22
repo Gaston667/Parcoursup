@@ -18,14 +18,12 @@
     <map-component
       if={state.results.length}
       results={state.results}
-      focusItem={state.focusItem}
     ></map-component>
 
     <!--  Liste des résultats  -->
     <results-list
       if={state.results.length}
       results={state.results}
-      onLocate={_focusOnMap}
     ></results-list>
 
     <p if={state.loading}>Chargement...</p>
@@ -39,7 +37,6 @@
         results: [],
         totalCount: 0,
         errorMessage: "",
-        focusItem: null,
         loading: false,
         hasMore: false
       },
@@ -66,7 +63,6 @@
             results: [],
             totalCount: 0,
             errorMessage: "",
-            focusItem: null,
             loading: false,
             hasMore: false
           });
@@ -78,7 +74,6 @@
           results: [],
           totalCount: 0,
           errorMessage: "",
-          focusItem: null,
           loading: true,
           hasMore: false
         });
@@ -93,10 +88,6 @@
           loading: false,
           hasMore: data.results.length < data.totalCount
         });
-      },
-
-      _focusOnMap(item) {
-        this.update({ focusItem: item });
       },
 
       // Fonction pour charger plus de résultats lors du scroll

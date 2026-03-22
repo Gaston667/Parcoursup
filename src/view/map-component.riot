@@ -14,7 +14,6 @@
       onUpdated() {
         if (this.map) {
           this._renderMarkers();
-          this._focusFormation();
         }
       },
 
@@ -36,7 +35,6 @@
         }).addTo(this.map);
 
         this.markersLayer = L.layerGroup().addTo(this.map);
-        this.markers = new Map();
       },
 
       // Rendu des marqueurs sur la carte
@@ -49,7 +47,6 @@
         );
 
         this.markersLayer.clearLayers();
-        this.markers.clear();
 
         if (!formations.length) {
           this.map.setView([46.603354, 1.888334], 6);
@@ -63,7 +60,6 @@
           bounds.push([lat, lon]);
 
           const marker = L.marker([lat, lon]).addTo(this.markersLayer);
-          const markerKey = item.cod_aff_form || item.lien_form_psup || item.lib_comp_voe_ins;
           const popupContent = `
             <strong>${item.lib_for_voe_ins || "Formation"}</strong><br>
             ${item.g_ea_lib_vx || ""}<br>
@@ -76,28 +72,9 @@
           `;
 
           marker.bindPopup(popupContent);
-          this.markers.set(markerKey, { marker, lat, lon });
         });
 
         this.map.fitBounds(bounds, { padding: [30, 30] });
-      },
-
-      _focusFormation() {
-        const item = this.props.focusItem;
-
-        if (!item || !item.g_olocalisation_des_formations) {
-          return;
-        }
-
-        const markerKey = item.cod_aff_form || item.lien_form_psup || item.lib_comp_voe_ins;
-        const markerEntry = this.markers.get(markerKey);
-
-        if (!markerEntry) {
-          return;
-        }
-
-        this.map.setView([markerEntry.lat, markerEntry.lon], 11);
-        markerEntry.marker.openPopup();
       }
     }
   </script>

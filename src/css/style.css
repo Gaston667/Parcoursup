@@ -42,15 +42,6 @@ td {
   border-bottom: 1px solid #eee;
 }
 
-button {
-  border: 0;
-  border-radius: 8px;
-  padding: 8px 12px;
-  background: #4a5cff;
-  color: white;
-  cursor: pointer;
-}
-
 tr:hover {
   background: #f9f9f9;
 }
