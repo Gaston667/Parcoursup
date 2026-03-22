@@ -14,8 +14,8 @@ EPIC concernés :
 | US   | Fichiers concernés | Statut | Membre |
 |------|--------------------|--------|--------|
 | US1  | SearchBar.riot, SearchController.js | 🟨 | D |
-| US2  | ResultsList.riot | 🟥 | D |
-| US11 | ApiService.js | 🟥 | D |
+| US2  | ResultsList.riot | 🟨 | D |
+| US11 | ApiService.js | 🟨 | D |
 | US13 | FormationRepository.js, Formation.js | 🟥 | A |
 | US12 | router.js, App.riot | 🟥 | A |
 
@@ -39,7 +39,7 @@ EPIC concernés :
 
 | US   | Fichiers concernés | Statut | Membre |
 |------|--------------------|--------|--------|
-| US3  | MapComponent.riot | 🟥 | D |
+| US3  | MapComponent.riot | 🟨 | D |
 | US4  | FormationDetailsView.riot, FormationController.js | 🟥 | A |
 | US5  | FormationDetailsView.riot | 🟥 | A |
 | US6  | FormationDetailsView.riot | 🟥 | A |
