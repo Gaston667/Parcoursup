@@ -1,8 +1,8 @@
 # Planning des Sprints – Projet Parcoursup (Architecture MVC)
 
 ---
-
-# Sprint 1 — 10 février 2025 -> 16 février 2025
+🟥🟨
+# Sprint 1 — 8 mars 2025 -> 14 mars 2025
 
 ## Objectif du sprint
 Mettre en place l’architecture MVC, connecter l’API OpenData et afficher une recherche fonctionnelle avec une liste de résultats.
@@ -13,10 +13,10 @@ EPIC concernés :
 
 | US   | Fichiers concernés | Statut | Membre |
 |------|--------------------|--------|--------|
-| US1  | SearchBar.riot, SearchController.js | 🟥 | A |
+| US1  | SearchBar.riot, SearchController.js | 🟨 | D |
 | US2  | ResultsList.riot | 🟥 | D |
-| US11 | ApiService.js | 🟥 | A |
-| US13 | FormationRepository.js, Formation.js | 🟥 | D |
+| US11 | ApiService.js | 🟥 | D |
+| US13 | FormationRepository.js, Formation.js | 🟥 | A |
 | US12 | router.js, App.riot | 🟥 | A |
 
 ### Résumé des US du sprint 1
@@ -28,7 +28,7 @@ EPIC concernés :
 
 ---
 
-# Sprint 2 — 17 février 2025 -> 23 février 2025
+# Sprint 2 — 15 mars 2025 -> 21 mars 2025
 
 ## Objectif du sprint
 Afficher les formations sur une carte interactive et créer une page détail complète.
@@ -39,10 +39,10 @@ EPIC concernés :
 
 | US   | Fichiers concernés | Statut | Membre |
 |------|--------------------|--------|--------|
-| US3  | MapComponent.riot | 🟥 | B |
+| US3  | MapComponent.riot | 🟥 | D |
 | US4  | FormationDetailsView.riot, FormationController.js | 🟥 | A |
 | US5  | FormationDetailsView.riot | 🟥 | A |
-| US6  | FormationDetailsView.riot | 🟥 | B |
+| US6  | FormationDetailsView.riot | 🟥 | A |
 
 ### Résumé des US du sprint 2
 - **US3** : Intégration Leaflet et affichage des marqueurs.
@@ -52,7 +52,7 @@ EPIC concernés :
 
 ---
 
-# Sprint 3 — 24 février 2025 -> 2 mars 2025
+# Sprint 3 — 22 mars 2025 -> 28 mars 2025
 
 ## Objectif du sprint
 Intégrer les graphiques et afficher l’évolution historique des données.
@@ -62,8 +62,8 @@ EPIC concernés :
 
 | US   | Fichiers concernés | Statut | Membre |
 |------|--------------------|--------|--------|
-| US7  | ChartsPanel.riot | 🟥 | B |
-| US13 | Formation.js | 🟥 | A |
+| US7  | ChartsPanel.riot | 🟥 | D |
+| US13 | Formation.js | 🟥 | D |
 | US11 | ApiService.js | 🟥 | A |
 
 ### Résumé des US du sprint 3
@@ -73,23 +73,24 @@ EPIC concernés :
 
 ---
 
-# Sprint 4 — 3 mars 2025 -> 9 mars 2025
+# Sprint 4 — 29 mars 2025 -> 3 avril 2025
 
 ## Objectif du sprint
-Mettre en place le comparateur et l’estimation des chances avec persistance locale.
+Mettre en place le comparateur et l’estimation des chances avec persistance locale et finaliser l’application.
 
 EPIC concernés :
 - EPIC 3 — Comparateur et aide à la décision
 
 | US   | Fichiers concernés | Statut | Membre |
 |------|--------------------|--------|--------|
-| US8  | Store.js, CompareController.js | 🟥 | A |
-| US9  | CompareView.riot | 🟥 | B |
+| US8  | Store.js, CompareController.js | 🟥 | D |
+| US9  | CompareView.riot | 🟥 | D |
 | US10 | ChanceEstimatorView.riot | 🟥 | A |
-| US8  | Store.js (localStorage) | 🟥 | B |
+| US8  | Store.js (localStorage) | 🟥 | A |
 
 ### Résumé des US du sprint 4
 - **US8** : Ajout et suppression de formations pour la comparaison.
 - **US9** : Affichage côte à côte des formations sélectionnées.
 - **US10** : Estimation des chances selon série et moyenne.
 - **US8 (suite)** : Sauvegarde des données en localStorage.
+- Finalisation du projet et préparation de la soutenance.
