@@ -18,10 +18,10 @@ EPIC concernés :
 | US   | Fichiers concernés | Statut | Membre |
 |------|--------------------|--------|--------|
 | US1  | SearchBar.riot, SearchController.js | 🟩 | D |
-| US2  | ResultsList.riot | 🟨 | D |
-| US11 | ApiService.js | 🟨 | D |
+| US2  | ResultsList.riot | 🟩 | D |
+| US11 | ApiService.js | 🟩 | D |
 | US13 | FormationRepository.js, Formation.js | 🟥 | A |
-| US12 | router.js, App.riot | 🟥 | A |
+| US12 | router.js, App.riot | 🟥 | D |
 
 ### Résumé des US du sprint 1
 - **US1** : Implémentation de la recherche par mots-clés via API.
@@ -43,10 +43,10 @@ EPIC concernés :
 
 | US   | Fichiers concernés | Statut | Membre |
 |------|--------------------|--------|--------|
-| US3  | MapComponent.riot | 🟨 | D |
+| US3  | MapComponent.riot | 🟨 | A |
 | US4  | FormationDetailsView.riot, FormationController.js | 🟥 | A |
 | US5  | FormationDetailsView.riot | 🟥 | A |
-| US6  | FormationDetailsView.riot | 🟥 | A |
+| US6  | FormationDetailsView.riot | 🟥 | D |
 
 ### Résumé des US du sprint 2
 - **US3** : Intégration Leaflet et affichage des marqueurs.

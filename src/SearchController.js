@@ -8,7 +8,8 @@ export default {
       console.error("Erreur lors de la recherche :", err);
       return {
         results: [],
-        totalCount: 0
+        totalCount: 0,
+        errorMessage: "Impossible de charger les formations pour le moment."
       };
     }
   }

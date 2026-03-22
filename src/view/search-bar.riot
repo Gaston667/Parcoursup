@@ -11,6 +11,11 @@
       {state.message} : {state.results.length} resultats sur {state.totalCount}
     </p>
 
+    <p if={state.errorMessage} class="error-message">
+      {state.errorMessage}
+    </p>
+
+    <!--  Liste des résultats  -->
     <results-list if={state.results.length} results={state.results}></results-list>
 
     <p if={state.loading}>Chargement...</p>
@@ -23,6 +28,7 @@
         message: "",
         results: [],
         totalCount: 0,
+        errorMessage: "",
         loading: false,
         hasMore: false
       },
@@ -48,6 +54,7 @@
             message: "",
             results: [],
             totalCount: 0,
+            errorMessage: "",
             loading: false,
             hasMore: false
           });
@@ -58,6 +65,7 @@
           message: query,
           results: [],
           totalCount: 0,
+          errorMessage: "",
           loading: true,
           hasMore: false
         });
@@ -68,6 +76,7 @@
           message: query,
           results: data.results,
           totalCount: data.totalCount,
+          errorMessage: data.errorMessage || "",
           loading: false,
           hasMore: data.results.length < data.totalCount
         });
@@ -92,6 +101,7 @@
         this.update({
           results: mergedResults,
           totalCount: data.totalCount,
+          errorMessage: data.errorMessage || "",
           loading: false,
           hasMore: mergedResults.length < data.totalCount
         });

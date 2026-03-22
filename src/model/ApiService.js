@@ -5,6 +5,11 @@ export default {
     const where = encodeURIComponent(`lib_for_voe_ins like "%${query}%"`);
     const requestUrl = `${url}?limit=${limit}&offset=${offset}&where=${where}`;
     const response = await fetch(requestUrl);
+
+    if (!response.ok) {
+      throw new Error(`Erreur HTTP ${response.status}`);
+    }
+
     const data = await response.json();
 
     console.log("Reponse complete de l'API :", data);

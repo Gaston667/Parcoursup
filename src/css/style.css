@@ -39,6 +39,12 @@ tr.clickable {
   cursor: pointer;
 }
 
+.error-message {
+  margin-top: 12px;
+  color: #c92a2a;
+  font-weight: 600;
+}
+
 .name {
   font-weight: bold;
   color: #3b5bff;
