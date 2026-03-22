@@ -6,7 +6,7 @@ export default {
     const where = encodeURIComponent(`lib_for_voe_ins like "%${query}%"`);
     const requestUrl = `${url}?limit=20&where=${where}`;
 
-    const response = await fetch(requestUrl);
+    const response = await fetch(url);
     const data = await response.json();
     console.log("Reponse complete de l'API :", data);
     return data.results || [];
