@@ -1,0 +1,81 @@
+<map-component>
+  <section class="map-section">
+    <h4>Carte des formations</h4>
+    <div class="map-container" ref="map"></div>
+  </section>
+
+  <script>
+    export default {
+      onMounted() {
+        this._initMap();
+        this._renderMarkers();
+      },
+
+      onUpdated() {
+        if (this.map) {
+          this._renderMarkers();
+        }
+      },
+
+      onBeforeUnmount() {
+        if (this.map) {
+          this.map.remove();
+          this.map = null;
+        }
+      },
+
+      // Initialisation de la carte
+      _initMap() {
+        const mapElement = this.$(".map-container");
+
+        this.map = L.map(mapElement).setView([46.603354, 1.888334], 6);
+
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(this.map);
+
+        this.markersLayer = L.layerGroup().addTo(this.map);
+      },
+
+      // Rendu des marqueurs sur la carte
+      _renderMarkers() {
+        const formations = (this.props.results || []).filter(
+          item =>
+            item.g_olocalisation_des_formations &&
+            typeof item.g_olocalisation_des_formations.lat === "number" &&
+            typeof item.g_olocalisation_des_formations.lon === "number"
+        );
+
+        this.markersLayer.clearLayers();
+
+        if (!formations.length) {
+          this.map.setView([46.603354, 1.888334], 6);
+          return;
+        }
+
+        const bounds = [];
+
+        formations.forEach(item => {
+          const { lat, lon } = item.g_olocalisation_des_formations;
+          bounds.push([lat, lon]);
+
+          const marker = L.marker([lat, lon]).addTo(this.markersLayer);
+          const popupContent = `
+            <strong>${item.lib_for_voe_ins || "Formation"}</strong><br>
+            ${item.g_ea_lib_vx || ""}<br>
+            ${item.ville_etab || ""} (${item.dep || ""})<br>
+            ${
+              item.lien_form_psup
+                ? `<a href="${item.lien_form_psup}" target="_blank" rel="noopener noreferrer">Voir sur Parcoursup</a>`
+                : ""
+            }
+          `;
+
+          marker.bindPopup(popupContent);
+        });
+
+        this.map.fitBounds(bounds, { padding: [30, 30] });
+      }
+    }
+  </script>
+</map-component>

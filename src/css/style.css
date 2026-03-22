@@ -2,6 +2,17 @@ body {
   font-family: 'Inter', sans-serif;
 }
 
+.map-section {
+  margin-top: 20px;
+}
+
+.map-container {
+  margin-top: 12px;
+  height: 420px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
 .table-container {
   margin-top: 20px;
   overflow-x: auto;
