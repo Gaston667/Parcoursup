@@ -8,6 +8,6 @@ export default {
       return [];
     }
 
-    return await ApiService.recherche(cleanedQuery);
+    return await ApiService.searchFormations(cleanedQuery);
   }
 };
