@@ -20,7 +20,7 @@ EPIC concernés :
 | US1  | SearchBar.riot, SearchController.js | 🟩 | D |
 | US2  | ResultsList.riot | 🟩 | D |
 | US11 | ApiService.js | 🟩 | D |
-| US13 | FormationRepository.js, Formation.js | 🟥 | A |
+| US13 | FormationRepository.js, Formation.js | 🟩 | A |
 | US12 | router.js, App.riot | 🟥 | D |
 
 ### Résumé des US du sprint 1
