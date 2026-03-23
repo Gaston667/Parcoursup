@@ -46,7 +46,7 @@ EPIC concernés :
 | US3  | MapComponent.riot | 🟨 | D |
 | US4  | FormationDetailsView.riot, FormationController.js | 🟥 | A |
 | US5  | FormationDetailsView.riot | 🟥 | A |
-| US6  | FormationDetailsView.riot | 🟥 | D |
+| US6  | FormationDetailsView.riot | 🟥 | A |
 
 ### Résumé des US du sprint 2
 - **US3** : Intégration Leaflet et affichage des marqueurs.
