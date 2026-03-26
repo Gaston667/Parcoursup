@@ -43,6 +43,28 @@ h3 {
   letter-spacing: -0.03em;
 }
 
+.search-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+
+.intro-text {
+  max-width: 720px;
+  margin: 12px 0 0;
+  line-height: 1.6;
+}
+
 form {
   display: flex;
   gap: 12px;
@@ -85,6 +107,44 @@ button:hover {
 
 p {
   color: var(--muted);
+}
+
+.empty-state {
+  margin-top: 22px;
+  padding: 22px;
+  border: 1px dashed rgba(15, 118, 110, 0.24);
+  border-radius: 20px;
+  background:
+    linear-gradient(135deg, rgba(15, 118, 110, 0.08), rgba(255, 255, 255, 0.85)),
+    var(--panel-strong);
+}
+
+.empty-copy h4 {
+  margin-bottom: 8px;
+}
+
+.empty-copy p {
+  margin: 0;
+  max-width: 760px;
+  line-height: 1.6;
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.ghost-button {
+  padding: 10px 14px;
+  border: 1px solid rgba(15, 118, 110, 0.2);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--accent-strong);
+}
+
+.ghost-button:hover {
+  background: rgba(15, 118, 110, 0.1);
 }
 
 .map-section {
@@ -191,4 +251,27 @@ button:disabled {
   height: 100%;
   background: var(--accent);
   border-radius: 999px;
+}
+
+@media (max-width: 720px) {
+  body {
+    padding: 20px 14px 36px;
+  }
+
+  search-bar > div {
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  h3 {
+    font-size: 1.7rem;
+  }
+
+  .map-container {
+    height: 320px;
+  }
+
+  .pagination {
+    flex-wrap: wrap;
+  }
 }

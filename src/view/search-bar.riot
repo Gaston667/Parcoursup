@@ -1,11 +1,50 @@
 <search-bar>
   <div>
-    <h3>{ props.title }</h3>
+    <div class="search-header">
+      <div>
+        <p class="eyebrow">Orientation post-bac</p>
+        <h3>{ props.title }</h3>
+        <p class="intro-text">
+          Recherchez une formation, explorez sa localisation et comparez rapidement son niveau de selectivite.
+        </p>
+      </div>
+    </div>
 
     <form onsubmit={_research}>
       <input type="text" placeholder="Rechercher une formation" />
       <button type="submit">Rechercher</button>
     </form>
+
+    <section if={!state.message && !state.loading && !state.errorMessage} class="empty-state">
+      <div class="empty-copy">
+        <h4>Commencez par un mot-cle</h4>
+        <p>
+          Vous pouvez chercher une licence, un BUT, une CPGE ou un domaine comme informatique,
+          droit, psychologie ou marketing.
+        </p>
+      </div>
+
+      <div class="suggestions">
+        <button type="button" class="ghost-button" onclick={() => _applySuggestion("informatique")}>
+          Informatique
+        </button>
+        <button type="button" class="ghost-button" onclick={() => _applySuggestion("droit")}>
+          Droit
+        </button>
+        <button type="button" class="ghost-button" onclick={() => _applySuggestion("psychologie")}>
+          Psychologie
+        </button>
+        <button type="button" class="ghost-button" onclick={() => _applySuggestion("marketing")}>
+          Marketing
+        </button>
+        <button type="button" class="ghost-button" onclick={() => _applySuggestion("BUT")}>
+          BUT
+        </button>
+        <button type="button" class="ghost-button" onclick={() => _applySuggestion("licence")}>
+          Licence
+        </button>
+      </div>
+    </section>
 
     <p if={state.message}>
       {state.message} : {state.results.length} resultats sur {state.totalCount}
@@ -60,6 +99,17 @@
         totalPages: 0,
         errorMessage: "",
         loading: false
+      },
+
+      _applySuggestion(keyword) {
+        const input = this.$("input");
+
+        if (!input) {
+          return;
+        }
+
+        input.value = keyword;
+        input.focus();
       },
 
       async _research(e) {
