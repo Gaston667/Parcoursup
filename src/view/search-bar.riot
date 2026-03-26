@@ -28,7 +28,26 @@
     ></results-list>
 
     <p if={state.loading}>Chargement...</p>
-    <p if={state.hasMore && !state.loading}>Descendez pour afficher plus de formations.</p>
+
+    <div if={state.totalPages > 1} class="pagination">
+      <button
+        type="button"
+        onclick={() => _goToPage(state.currentPage - 1)}
+        disabled={state.currentPage === 1 || state.loading}
+      >
+        Precedent
+      </button>
+
+      <span>Page {state.currentPage} / {state.totalPages}</span>
+
+      <button
+        type="button"
+        onclick={() => _goToPage(state.currentPage + 1)}
+        disabled={state.currentPage === state.totalPages || state.loading}
+      >
+        Suivant
+      </button>
+    </div>
   </div>
 
   <script>
@@ -37,23 +56,12 @@
         message: "",
         results: [],
         totalCount: 0,
+        currentPage: 1,
+        totalPages: 0,
         errorMessage: "",
-        loading: false,
-        hasMore: false
+        loading: false
       },
 
-      // Fn pour gérer le scroll 
-      onMounted() {
-        this._scrollHandler = () => this._handleScroll();
-        window.addEventListener("scroll", this._scrollHandler);
-      },
-
-      // Retirer l'ecouteur du scroll
-      onBeforeUnmount() {
-        window.removeEventListener("scroll", this._scrollHandler);
-      },
-
-      // Fn principale pour la recherche
       async _research(e) {
         e.preventDefault();
         const query = this.$("input").value.trim();
@@ -63,9 +71,10 @@
             message: "",
             results: [],
             totalCount: 0,
+            currentPage: 1,
+            totalPages: 0,
             errorMessage: "",
-            loading: false,
-            hasMore: false
+            loading: false
           });
           return;
         }
@@ -74,58 +83,45 @@
           message: query,
           results: [],
           totalCount: 0,
+          currentPage: 1,
+          totalPages: 0,
           errorMessage: "",
-          loading: true,
-          hasMore: false
+          loading: true
         });
 
-        const data = await this.props.onSearch(query, 0, 20);
+        await this._fetchPage(query, 1);
+      },
+
+      async _goToPage(page) {
+        if (this.state.loading || !this.state.message) {
+          return;
+        }
+
+        if (page < 1 || page > this.state.totalPages) {
+          return;
+        }
+
+        this.update({ loading: true });
+        await this._fetchPage(this.state.message, page);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      },
+
+      async _fetchPage(query, page) {
+        const pageSize = 20;
+        const offset = (page - 1) * pageSize;
+        const data = await this.props.onSearch(query, offset, pageSize);
+        const totalPages =
+          data.totalCount > 0 ? Math.ceil(data.totalCount / pageSize) : 0;
 
         this.update({
           message: query,
           results: data.results,
           totalCount: data.totalCount,
+          currentPage: page,
+          totalPages: totalPages,
           errorMessage: data.errorMessage || "",
-          loading: false,
-          hasMore: data.results.length < data.totalCount
+          loading: false
         });
-      },
-
-      // Fonction pour charger plus de résultats lors du scroll
-      async _loadMore() {
-        if (this.state.loading || !this.state.hasMore) {
-          return;
-        }
-
-        this.update({ loading: true });
-
-        const data = await this.props.onSearch(
-          this.state.message,
-          this.state.results.length,
-          20
-        );
-
-        const mergedResults = [...this.state.results, ...data.results];
-
-        this.update({
-          results: mergedResults,
-          totalCount: data.totalCount,
-          errorMessage: data.errorMessage || "",
-          loading: false,
-          hasMore: mergedResults.length < data.totalCount
-        });
-      },
-
-
-      // ecouteur de scoll
-      _handleScroll() {
-        // fenetre + position du scroll  >= hauteur total de page - marge de 200px
-        const nearBottom =
-          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 200;
-
-        if (nearBottom) {
-          this._loadMore();
-        }
       }
     }
   </script>

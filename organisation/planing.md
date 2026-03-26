@@ -43,7 +43,7 @@ EPIC concernés :
 
 | US   | Fichiers concernés | Statut | Membre |
 |------|--------------------|--------|--------|
-| US3  | MapComponent.riot | 🟨 | D |
+| US3  | MapComponent.riot | 🟩 | D |
 | US4  | FormationDetailsView.riot, FormationController.js | 🟥 | A |
 | US5  | FormationDetailsView.riot | 🟥 | A |
 | US6  | FormationDetailsView.riot | 🟥 | D |
