@@ -1,22 +1,62 @@
-<formation-details-view>
-<div>
-    <p>Formation</p>
-    
+<formation-detail>
+  <div if={state.formation} class="formation-card">
 
+    <h2>Formation</h2>
 
+    <h3 class="title">{state.formation.nom}</h3>
 
-</div>
+    <p><b>Ville :</b> {state.formation.ville}</p>
+    <p><b>Département :</b> {state.formation.departement}</p>
+    <p><b>Académie :</b> {state.formation.academie}</p>
+    <p><b>Capacité :</b> {state.formation.capacite}</p>
 
+    <h2>Phase principale d'admission</h2>
 
+    <table>
+      <thead>
+        <tr>
+          <th>Bac</th>
+          <th>Voeux</th>
+          <th>Classés</th>
+          <th>Propositions</th>
+          <th>Acceptés</th>
+        </tr>
+      </thead>
 
+      <tbody>
+        <tr each={row in state.formation.admission}>
+          <td>{row.bac}</td>
+          <td>{row.voeux || 0}</td>
+          <td>{row.classes || 0}</td>
+          <td>{row.propositions || 0}</td>
+          <td>{row.acceptes || 0}</td>
+        </tr>
 
+        <tr class="total">
+          <td>Total</td>
+          <td>{state.formation.total.voeux || 0}</td>
+          <td>{state.formation.total.classes || 0}</td>
+          <td>{state.formation.total.propositions || 0}</td>
+          <td>{state.formation.total.acceptes || 0}</td>
+        </tr>
+      </tbody>
+    </table>
 
+  </div>
 
+  <script>
+    export default {
+      state: {
+        formation: null
+      },
 
+      async onMounted() {
+        const formation = await window.FormationController.getFormationDetail("informatique");
 
-
-
-
-
-
-</formation-details-view>
+        this.update({
+          formation: formation
+        });
+      }
+    }
+  </script>
+</formation-detail>

@@ -275,3 +275,35 @@ button:disabled {
     flex-wrap: wrap;
   }
 }
+.formation-detail {
+  background: white;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 8px;
+}
+
+.title {
+  color: #3b5bff;
+  font-weight: bold;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+th {
+  background: #f5f5f5;
+  padding: 10px;
+}
+
+td {
+  padding: 10px;
+  border: 1px solid #ddd;
+}
+
+.total {
+  font-weight: bold;
+}
+
