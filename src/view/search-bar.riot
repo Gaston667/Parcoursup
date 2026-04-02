@@ -17,7 +17,7 @@
 
     <section if={!state.message && !state.loading && !state.errorMessage} class="empty-state">
       <div class="empty-copy">
-        <h4>Commencez par un mot-cle</h4>
+        <h4>Cliquez sur un mot clé.</h4>
         <p>
           Vous pouvez chercher une licence, un BUT, une CPGE ou un domaine comme informatique,
           droit, psychologie ou marketing.
@@ -114,64 +114,27 @@
 
       async _research(e) {
         e.preventDefault();
-        const query = this.$("input").value.trim();
+        const query = this.props.searchController.normalizeQuery(this.$("input").value);
 
         if (!query) {
-          this.update({
-            message: "",
-            results: [],
-            totalCount: 0,
-            currentPage: 1,
-            totalPages: 0,
-            errorMessage: "",
-            loading: false
-          });
+          this.update(this.props.searchController.getInitialState());
           return;
         }
 
-        this.update({
-          message: query,
-          results: [],
-          totalCount: 0,
-          currentPage: 1,
-          totalPages: 0,
-          errorMessage: "",
-          loading: true
-        });
-
-        await this._fetchPage(query, 1);
+        this.update(this.props.searchController.getLoadingState(query));
+        const nextState = await this.props.searchController.loadPage(query, 1);
+        this.update(nextState);
       },
 
       async _goToPage(page) {
-        if (this.state.loading || !this.state.message) {
-          return;
-        }
-
-        if (page < 1 || page > this.state.totalPages) {
+        if (!this.props.searchController.canGoToPage(this.state, page)) {
           return;
         }
 
         this.update({ loading: true });
-        await this._fetchPage(this.state.message, page);
+        const nextState = await this.props.searchController.loadPage(this.state.message, page);
+        this.update(nextState);
         window.scrollTo({ top: 0, behavior: "smooth" });
-      },
-
-      async _fetchPage(query, page) {
-        const pageSize = 20;
-        const offset = (page - 1) * pageSize;
-        const data = await this.props.onSearch(query, offset, pageSize);
-        const totalPages =
-          data.totalCount > 0 ? Math.ceil(data.totalCount / pageSize) : 0;
-
-        this.update({
-          message: query,
-          results: data.results,
-          totalCount: data.totalCount,
-          currentPage: page,
-          totalPages: totalPages,
-          errorMessage: data.errorMessage || "",
-          loading: false
-        });
       }
     }
   </script>

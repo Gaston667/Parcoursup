@@ -5,6 +5,6 @@ await riot.compile();
 
 riot.mount("search-bar", {
   title: "Open Data Parcoursup",
-  onSearch: SearchController.handleSearch,
+  searchController: SearchController,
   getSelectivityColor: Utils.getSelectivityColor
 });
