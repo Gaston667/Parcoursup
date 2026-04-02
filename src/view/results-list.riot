@@ -15,7 +15,7 @@
       <tbody>
         <tr
           each={item in props.results}
-          class={item.lien_form_psup ? "clickable" : ""}
+          class={(props.onOpenFormation && item.cod_aff_form) || item.lien_form_psup ? "clickable" : ""}
           onclick={() => _open(item)}
         >
           <td>{item.g_ea_lib_vx || "—"}</td>
@@ -46,6 +46,11 @@
   <script>
     export default {
       _open(item) {
+        if (this.props.onOpenFormation && item.cod_aff_form) {
+          this.props.onOpenFormation(item);
+          return;
+        }
+
         if (item.lien_form_psup) {
           window.open(item.lien_form_psup, "_blank");
         }

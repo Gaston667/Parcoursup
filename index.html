@@ -16,15 +16,17 @@
   <script src="https://unpkg.com/riot@10.1.2/riot+compiler.min.js"></script>
   
   <!-- Mes composants Riot -->
+  <script src="src/view/app.riot" type="riot"></script>
   <script src="src/view/map-component.riot" type="riot"></script>
   <script src="src/view/results-list.riot" type="riot"></script>
   <script src="src/view/search-bar.riot" type="riot"></script>
   <script src="src/view/formation-details-view.riot" type="riot"></script>
+  <script src="src/view/compare-view.riot" type="riot"></script>
 
 </head>
 
 <body>
-  <search-bar></search-bar>
+  <app></app>
   <script type="module" src="src/main.js"></script>
 </body>
 </html>

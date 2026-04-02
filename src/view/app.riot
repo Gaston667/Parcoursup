@@ -1,0 +1,92 @@
+<app>
+  <div class="app-shell">
+    <nav class="app-nav">
+      <a
+        href={props.router.buildPath("/search")}
+        class={state.route.name === "search" ? "app-link active" : "app-link"}
+        onclick={goToSearch}
+      >
+        Recherche
+      </a>
+      <a
+        href={props.router.buildPath("/compare")}
+        class={state.route.name === "compare" ? "app-link active" : "app-link"}
+        onclick={goToCompare}
+      >
+        Comparaison
+      </a>
+    </nav>
+
+    <search-bar
+      if={state.route.name === "search"}
+      title={props.title}
+      searchController={props.searchController}
+      getSelectivityColor={props.getSelectivityColor}
+      onOpenFormation={_openFormation}
+    ></search-bar>
+
+    <formation-details-view
+      if={state.route.name === "formation"}
+      formationId={state.route.params.id}
+      onBack={goToSearch}
+    ></formation-details-view>
+
+    <compare-view
+      if={state.route.name === "compare"}
+      onBack={goToSearch}
+    ></compare-view>
+
+    <section if={state.route.name === "not-found"} class="route-panel">
+      <h3>Page introuvable</h3>
+      <p>Cette URL ne correspond a aucune vue de l'application.</p>
+      <button type="button" onclick={goToSearch}>Retour a la recherche</button>
+    </section>
+  </div>
+
+  <script>
+    export default {
+      state: {
+        route: { name: "search", params: {} }
+      },
+
+      onMounted() {
+        this._onPopState = () => {
+          this.update({ route: this.props.router.parseRoute() });
+        };
+
+        window.addEventListener("popstate", this._onPopState);
+        this.update({ route: this.props.router.parseRoute() });
+      },
+
+      onBeforeUnmount() {
+        window.removeEventListener("popstate", this._onPopState);
+      },
+
+      _navigate(path) {
+        this.props.router.navigate(path);
+        this.update({ route: this.props.router.parseRoute() });
+      },
+
+      goToSearch(e) {
+        if (e) {
+          e.preventDefault();
+        }
+
+        this._navigate("/search");
+      },
+
+      goToCompare(e) {
+        e.preventDefault();
+        this._navigate("/compare");
+      },
+
+      _openFormation(item) {
+        if (!item || !item.cod_aff_form) {
+          return;
+        }
+
+        this._navigate(`/formation/${item.cod_aff_form}`);
+      }
+    }
+  </script>
+</app>

@@ -1,11 +1,14 @@
 import SearchController from "./SearchController.js";
 import Utils from "./utils/Utils.js";
-//import FormationController from "./FormationController.js";
+import Router from "./router.js";
 
 await riot.compile();
 
-riot.mount("search-bar", {
+Router.init();
+
+riot.mount("app", {
   title: "Open Data Parcoursup",
+  router: Router,
   searchController: SearchController,
   getSelectivityColor: Utils.getSelectivityColor
 });

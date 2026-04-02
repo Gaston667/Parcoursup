@@ -32,6 +32,45 @@ search-bar > div {
   box-shadow: var(--shadow);
 }
 
+.app-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.app-nav {
+  display: flex;
+  gap: 12px;
+  max-width: 1180px;
+  margin: 0 auto 18px;
+}
+
+.app-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.app-link.active {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  border-color: rgba(15, 118, 110, 0.18);
+}
+
+.route-panel {
+  margin: 0 auto;
+  padding: 28px;
+  border: 1px solid rgba(17, 94, 89, 0.08);
+  border-radius: 24px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
 h3,
 h4 {
   margin: 0;

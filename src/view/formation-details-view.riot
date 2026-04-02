@@ -2,6 +2,13 @@
 <!-- TERMINEZ CE COMPOSANT-->
 
 <formation-details-view>
+  <section if={!props.formation && props.formationId} class="route-panel">
+    <h3>Fiche formation</h3>
+    <p>Formation selectionnee : {props.formationId}</p>
+    <p>Le chargement detaille sera branche ici avec FormationController.</p>
+    <button type="button" onclick={_goBack}>Retour a la recherche</button>
+  </section>
+
   <div if={props.formation} class="details-container">
 
     <h2>{props.formation.nom}</h2>
@@ -192,4 +199,16 @@
     </div>
 
   </div>
+
+  <script>
+    export default {
+      _goBack(e) {
+        e.preventDefault();
+
+        if (this.props.onBack) {
+          this.props.onBack();
+        }
+      }
+    }
+  </script>
 </formation-details-view>
