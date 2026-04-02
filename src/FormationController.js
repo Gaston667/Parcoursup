@@ -1,4 +1,4 @@
-import FormationRepository from "./model/FormationRepository.js";
+/*import FormationRepository from "./model/FormationRepository.js";
 
 export default {
   async getFormationDetail(query) {
@@ -55,4 +55,4 @@ export default {
       }
     };
   }
-};
+};*/

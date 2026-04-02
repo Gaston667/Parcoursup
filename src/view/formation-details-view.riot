@@ -1,62 +1,200 @@
-<formation-detail>
-  <div if={state.formation} class="formation-card">
+<!-- A TESTER LORSQUE LES ROUTES SERONT FONCTIONNELS : -->
+<!--
+<formation-details-view>
+  <div if={props.formation} class="details-container">
 
-    <h2>Formation</h2>
+    <button class="back-button" onclick={props.onBack}>
+      Retour
+    </button>
 
-    <h3 class="title">{state.formation.nom}</h3>
+    <h2>{props.formation.nom}</h2>
 
-    <p><b>Ville :</b> {state.formation.ville}</p>
-    <p><b>Département :</b> {state.formation.departement}</p>
-    <p><b>Académie :</b> {state.formation.academie}</p>
-    <p><b>Capacité :</b> {state.formation.capacite}</p>
+    <p class="subtitle">
+      {props.formation.etablissement} — {props.formation.ville} ({props.formation.departement})
+    </p>
 
-    <h2>Phase principale d'admission</h2>
+    <div class="phases">
+      <div class="phase-card primary">
+        <h3>Phase principale d'admission</h3>
 
-    <table>
-      <thead>
-        <tr>
-          <th>Bac</th>
-          <th>Voeux</th>
-          <th>Classés</th>
-          <th>Propositions</th>
-          <th>Acceptés</th>
-        </tr>
-      </thead>
+        <table>
+          <thead>
+            <tr>
+              <th>Bac</th>
+              <th>Voeux</th>
+              <th>Classés</th>
+              <th>Propositions</th>
+              <th>Acceptés</th>
+            </tr>
+          </thead>
 
+          <tbody>
+            <tr each={item in props.formation.admission}>
+              <td>{item.bac}</td>
+              <td>{item.voeux || 0}</td>
+              <td>{item.classes || 0}</td>
+              <td>{item.propositions || 0}</td>
+              <td>{item.acceptes || 0}</td>
+            </tr>
+
+            <tr class="total-row">
+              <td><strong>Total</strong></td>
+              <td>{props.formation.total.voeux || 0}</td>
+              <td>{props.formation.total.classes || 0}</td>
+              <td>{props.formation.total.propositions || 0}</td>
+              <td>{props.formation.total.acceptes || 0}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="phase-card secondary">
+        <h3>Phase complémentaire d'admission</h3>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Bac</th>
+              <th>Voeux</th>
+              <th>Classés</th>
+              <th>Propositions</th>
+              <th>Acceptés</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Général</td>
+              <td>{props.formation.voe_gen_comp || 0}</td>
+              <td>{props.formation.cla_gen_comp || 0}</td>
+              <td>{props.formation.prop_gen_comp || 0}</td>
+              <td>{props.formation.acc_gen_comp || 0}</td>
+            </tr>
+
+            <tr>
+              <td>Techno</td>
+              <td>{props.formation.voe_tech_comp || 0}</td>
+              <td>{props.formation.cla_tech_comp || 0}</td>
+              <td>{props.formation.prop_tech_comp || 0}</td>
+              <td>{props.formation.acc_tech_comp || 0}</td>
+            </tr>
+
+            <tr>
+              <td>Pro</td>
+              <td>{props.formation.voe_pro_comp || 0}</td>
+              <td>{props.formation.cla_pro_comp || 0}</td>
+              <td>{props.formation.prop_pro_comp || 0}</td>
+              <td>{props.formation.acc_pro_comp || 0}</td>
+            </tr>
+
+            <tr>
+              <td>Autres</td>
+              <td>{props.formation.voe_aut_comp || 0}</td>
+              <td>{props.formation.cla_aut_comp || 0}</td>
+              <td>{props.formation.prop_aut_comp || 0}</td>
+              <td>{props.formation.acc_aut_comp || 0}</td>
+            </tr>
+
+            <tr class="total-row">
+              <td><strong>Total</strong></td>
+              <td>{props.formation.voe_tot_comp || 0}</td>
+              <td>{props.formation.cla_tot_comp || 0}</td>
+              <td>{props.formation.prop_tot_comp || 0}</td>
+              <td>{props.formation.acc_tot_comp || 0}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
+
+      <h2>Profil des admis</h2>
+
+<div class="charts-grid">
+
+  
+  <div class="chart-card">
+    <h4>Sexe</h4>
+    <table class="charts-css column show-labels">
       <tbody>
-        <tr each={row in state.formation.admission}>
-          <td>{row.bac}</td>
-          <td>{row.voeux || 0}</td>
-          <td>{row.classes || 0}</td>
-          <td>{row.propositions || 0}</td>
-          <td>{row.acceptes || 0}</td>
+        <tr>
+          <th>Femme</th>
+          <td style="--size: {state.formation.pct_f / 100}">{state.formation.pct_f}%</td>
         </tr>
-
-        <tr class="total">
-          <td>Total</td>
-          <td>{state.formation.total.voeux || 0}</td>
-          <td>{state.formation.total.classes || 0}</td>
-          <td>{state.formation.total.propositions || 0}</td>
-          <td>{state.formation.total.acceptes || 0}</td>
+        <tr>
+          <th>Homme</th>
+          <td style="--size: {state.formation.pct_h / 100}">{state.formation.pct_h}%</td>
         </tr>
       </tbody>
     </table>
-
   </div>
 
-  <script>
-    export default {
-      state: {
-        formation: null
-      },
+  <div class="chart-card">
+    <h4>Bac</h4>
+    <table class="charts-css column show-labels">
+      <tbody>
+        <tr>
+          <th>Gen</th>
+          <td style="--size: {state.formation.pct_gen / 100}">{state.formation.pct_gen}%</td>
+        </tr>
+        <tr>
+          <th>Tech</th>
+          <td style="--size: {state.formation.pct_tech / 100}">{state.formation.pct_tech}%</td>
+        </tr>
+        <tr>
+          <th>Pro</th>
+          <td style="--size: {state.formation.pct_pro / 100}">{state.formation.pct_pro}%</td>
+        </tr>
+        <tr>
+          <th>Aut</th>
+          <td style="--size: {state.formation.pct_aut / 100}">{state.formation.pct_aut}%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
-      async onMounted() {
-        const formation = await window.FormationController.getFormationDetail("informatique");
+  <div class="chart-card">
+    <h4>Mention au bac</h4>
+    <table class="charts-css column show-labels">
+      <tbody>
+        <tr>
+          <th>P</th>
+          <td style="--size: {state.formation.pct_sansmention / 100}">{state.formation.pct_sansmention}%</td>
+        </tr>
+        <tr>
+          <th>AB</th>
+          <td style="--size: {state.formation.pct_ab / 100}">{state.formation.pct_ab}%</td>
+        </tr>
+        <tr>
+          <th>B</th>
+          <td style="--size: {state.formation.pct_b / 100}">{state.formation.pct_b}%</td>
+        </tr>
+        <tr>
+          <th>TB</th>
+          <td style="--size: {state.formation.pct_tb / 100}">{state.formation.pct_tb}%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
-        this.update({
-          formation: formation
-        });
-      }
-    }
-  </script>
-</formation-detail>
+  <div class="chart-card">
+    <h4>Géographie</h4>
+    <table class="charts-css column show-labels">
+      <tbody>
+        <tr>
+          <th>Académie</th>
+          <td style="--size: {state.formation.pct_academie / 100}">{state.formation.pct_academie}%</td>
+        </tr>
+        <tr>
+          <th>Région</th>
+          <td style="--size: {state.formation.pct_region / 100}">{state.formation.pct_region}%</td>
+        </tr>
+        <tr>
+          <th>Hors région</th>
+          <td style="--size: {state.formation.pct_hors_region / 100}">{state.formation.pct_hors_region}%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+</formation-details-view>
