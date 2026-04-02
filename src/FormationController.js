@@ -1,4 +1,4 @@
-/*import FormationRepository from "./model/FormationRepository.js";
+import FormationRepository from "./model/FormationRepository.js";
 
 export default {
   async getFormationDetail(query) {
@@ -52,7 +52,24 @@ export default {
         classes: f.cla_tot,
         propositions: f.prop_tot,
         acceptes: f.acc_tot
-      }
+      },
+
+      pct_f: f.pct_f,
+      pct_h: f.pct_h,
+      pct_gen: f.pct_gen,
+      pct_tech: f.pct_tech,
+      pct_pro: f.pct_pro,
+      pct_aut: f.pct_aut,
+
+      pct_sansmention: f.pct_sansmention,
+      pct_ab: f.pct_ab,
+      pct_b: f.pct_b,
+      pct_tb: f.pct_tb,
+
+      pct_academie: f.pct_academie,
+      pct_region: f.pct_region,
+      pct_hors_region: f.pct_hors_region,
+          
     };
   }
-};*/
+};

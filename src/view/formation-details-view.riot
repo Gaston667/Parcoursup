@@ -1,54 +1,78 @@
-<!-- A TESTER LORSQUE LES ROUTES SERONT FONCTIONNELS : -->
-<!--
+<!--LES VALEURS MIS A ZERO SERONT A CHANGER !!-->
+<!-- TERMINEZ CE COMPOSANT-->
+
 <formation-details-view>
   <div if={props.formation} class="details-container">
-
-    <button class="back-button" onclick={props.onBack}>
-      Retour
-    </button>
 
     <h2>{props.formation.nom}</h2>
 
     <p class="subtitle">
-      {props.formation.etablissement} — {props.formation.ville} ({props.formation.departement})
+      {props.formation.etablissement} — {props.formation.ville}
     </p>
 
-    <div class="phases">
-      <div class="phase-card primary">
-        <h3>Phase principale d'admission</h3>
+    <p>Ville : </p>
+    <p>Département : </p>
+    <p>Académie : </p>
 
-        <table>
-          <thead>
-            <tr>
-              <th>Bac</th>
-              <th>Voeux</th>
-              <th>Classés</th>
-              <th>Propositions</th>
-              <th>Acceptés</th>
+    <p>Capacité : </p>
+
+    <h3>Phase principale d'admission</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Bac</th>
+          <th>Voeux</th>
+          <th>Classés</th>
+          <th>Propositions</th>
+          <th>Acceptés</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr each={item in props.formation.admission}>
+          <td>Général</td>
+          <td>{item.voeux || 0}</td>
+          <td>{item.classes || 0}</td>
+          <td>{item.propositions || 0}</td>
+          <td>{item.acceptes || 0}</td>
+        </tr>
+
+         <tr each={item in props.formation.admission}>
+          <td>Techno</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+        </tr>
+
+        <tr each={item in props.formation.admission}>
+              <td>Pro</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
             </tr>
-          </thead>
 
-          <tbody>
-            <tr each={item in props.formation.admission}>
-              <td>{item.bac}</td>
-              <td>{item.voeux || 0}</td>
-              <td>{item.classes || 0}</td>
-              <td>{item.propositions || 0}</td>
-              <td>{item.acceptes || 0}</td>
+        <tr each={item in props.formation.admission}>
+              <td>Autres</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
             </tr>
 
-            <tr class="total-row">
-              <td><strong>Total</strong></td>
-              <td>{props.formation.total.voeux || 0}</td>
-              <td>{props.formation.total.classes || 0}</td>
-              <td>{props.formation.total.propositions || 0}</td>
-              <td>{props.formation.total.acceptes || 0}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+        <tr>
+          <td>Total</td>
+          <td>{props.formation.total.voeux}</td>
+          <td>{props.formation.total.classes}</td>
+          <td>{props.formation.total.propositions}</td>
+          <td>{props.formation.total.acceptes}</td>
+        </tr>
+      </tbody>
+    </table>
 
-      <div class="phase-card secondary">
+    <div class="phase-card secondary">
         <h3>Phase complémentaire d'admission</h3>
 
         <table>
@@ -104,97 +128,68 @@
             </tr>
           </tbody>
         </table>
+        </div>
+
+    <h3>Profil des admis</h3>
+
+    <div class="charts-grid">
+
+      <div class="chart-card">
+        <h4>Sexe</h4>
+        <table class="charts-css column">
+          <tbody>
+            <tr>
+              <th>F</th>
+              <td style="--size:{props.formation.pct_f / 100}">{props.formation.pct_f}%</td>
+            </tr>
+            <tr>
+              <th>H</th>
+              <td style="--size:{props.formation.pct_h / 100}">{props.formation.pct_h}%</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
+
+      <div class="chart-card">
+        <h4>Bac</h4>
+        <table class="charts-css column">
+          <tbody>
+            <tr><th>Gen</th><td style="--size:{props.formation.pct_gen/100}">{props.formation.pct_gen}%</td></tr>
+            <tr><th>Tech</th><td style="--size:{props.formation.pct_tech/100}">{props.formation.pct_tech}%</td></tr>
+            <tr><th>Pro</th><td style="--size:{props.formation.pct_pro/100}">{props.formation.pct_pro}%</td></tr>
+            <tr><th>Aut</th><td style="--size:{props.formation.pct_aut/100}">{props.formation.pct_aut}%</td></tr>
+          </tbody>
+        </table>
       </div>
 
-      <h2>Profil des admis</h2>
+    </div>
 
-<div class="charts-grid">
+    <div class="chart-card">
+      <h4>Évolution sélectivité</h4>
+      <table class="charts-css column">
+        <tbody>
+          <tr each={y in props.formation.selectivite_evolution}>
+            <th>{y.annee}</th>
+            <td style="--size:{y.taux/100}">{y.taux}%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
-  
-  <div class="chart-card">
-    <h4>Sexe</h4>
-    <table class="charts-css column show-labels">
-      <tbody>
-        <tr>
-          <th>Femme</th>
-          <td style="--size: {state.formation.pct_f / 100}">{state.formation.pct_f}%</td>
-        </tr>
-        <tr>
-          <th>Homme</th>
-          <td style="--size: {state.formation.pct_h / 100}">{state.formation.pct_h}%</td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="chart-card">
+      <h4>Mentions</h4>
+
+      <div each={y in props.formation.mentions_evolution}>
+        <span>{y.annee}</span>
+
+        <div class="bar">
+          <div class="p" style="width:{y.p}%"></div>
+          <div class="ab" style="width:{y.ab}%"></div>
+          <div class="b" style="width:{y.b}%"></div>
+          <div class="tb" style="width:{y.tb}%"></div>
+        </div>
+      </div>
+    </div>
+
   </div>
-
-  <div class="chart-card">
-    <h4>Bac</h4>
-    <table class="charts-css column show-labels">
-      <tbody>
-        <tr>
-          <th>Gen</th>
-          <td style="--size: {state.formation.pct_gen / 100}">{state.formation.pct_gen}%</td>
-        </tr>
-        <tr>
-          <th>Tech</th>
-          <td style="--size: {state.formation.pct_tech / 100}">{state.formation.pct_tech}%</td>
-        </tr>
-        <tr>
-          <th>Pro</th>
-          <td style="--size: {state.formation.pct_pro / 100}">{state.formation.pct_pro}%</td>
-        </tr>
-        <tr>
-          <th>Aut</th>
-          <td style="--size: {state.formation.pct_aut / 100}">{state.formation.pct_aut}%</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="chart-card">
-    <h4>Mention au bac</h4>
-    <table class="charts-css column show-labels">
-      <tbody>
-        <tr>
-          <th>P</th>
-          <td style="--size: {state.formation.pct_sansmention / 100}">{state.formation.pct_sansmention}%</td>
-        </tr>
-        <tr>
-          <th>AB</th>
-          <td style="--size: {state.formation.pct_ab / 100}">{state.formation.pct_ab}%</td>
-        </tr>
-        <tr>
-          <th>B</th>
-          <td style="--size: {state.formation.pct_b / 100}">{state.formation.pct_b}%</td>
-        </tr>
-        <tr>
-          <th>TB</th>
-          <td style="--size: {state.formation.pct_tb / 100}">{state.formation.pct_tb}%</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="chart-card">
-    <h4>Géographie</h4>
-    <table class="charts-css column show-labels">
-      <tbody>
-        <tr>
-          <th>Académie</th>
-          <td style="--size: {state.formation.pct_academie / 100}">{state.formation.pct_academie}%</td>
-        </tr>
-        <tr>
-          <th>Région</th>
-          <td style="--size: {state.formation.pct_region / 100}">{state.formation.pct_region}%</td>
-        </tr>
-        <tr>
-          <th>Hors région</th>
-          <td style="--size: {state.formation.pct_hors_region / 100}">{state.formation.pct_hors_region}%</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-</div>
 </formation-details-view>
