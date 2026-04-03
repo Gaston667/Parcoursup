@@ -1,10 +1,8 @@
 <app>
   <div class="app-shell">
     <header class="app-topbar">
-      <div class="app-topbar-copy">
-        <p class="eyebrow">Navigation</p>
-        <h2 class="app-topbar-title">{_getRouteTitle()}</h2>
-        <p class="app-topbar-subtitle">{_getRouteSubtitle()}</p>
+      <div class="app-topbar-left">
+        <span class="app-topbar-label">{_getRouteTitle()}</span>
       </div>
 
       <div class="app-topbar-actions">
@@ -93,34 +91,18 @@
 
       _getRouteTitle() {
         if (this.state.route.name === "formation") {
-          return this.state.currentFormation?.nom || "Fiche formation";
+          return "Fiche formation";
         }
 
         if (this.state.route.name === "compare") {
-          return "Comparer des formations";
+          return "Comparaison";
         }
 
         if (this.state.route.name === "not-found") {
           return "Page introuvable";
         }
 
-        return "Explorer les formations";
-      },
-
-      _getRouteSubtitle() {
-        if (this.state.route.name === "formation") {
-          return "Consultez les indicateurs de la formation selectionnee.";
-        }
-
-        if (this.state.route.name === "compare") {
-          return "Accedez a votre espace de comparaison.";
-        }
-
-        if (this.state.route.name === "not-found") {
-          return "Cette route n'existe pas dans l'application.";
-        }
-
-        return "Recherchez, visualisez sur la carte et ouvrez les fiches detaillees.";
+        return "Navigation";
       },
 
       _navigate(path) {

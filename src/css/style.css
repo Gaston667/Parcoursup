@@ -39,37 +39,33 @@ search-bar > div {
 
 .app-topbar {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 16px;
   margin: 0 auto 18px;
-  padding: 22px 24px;
+  padding: 14px 18px;
   border: 1px solid rgba(17, 94, 89, 0.08);
-  border-radius: 24px;
-  background: rgba(255, 253, 248, 0.92);
+  border-radius: 18px;
+  background: var(--panel);
   box-shadow: var(--shadow);
 }
 
-.app-topbar-copy {
-  max-width: 620px;
+.app-topbar-left {
+  display: flex;
+  align-items: center;
 }
 
-.app-topbar-title {
+.app-topbar-label {
   margin: 0;
-  font-size: 1.8rem;
-  letter-spacing: -0.03em;
-  color: var(--text);
-}
-
-.app-topbar-subtitle {
-  margin: 10px 0 0;
-  line-height: 1.6;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--accent-strong);
 }
 
 .app-topbar-actions {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
 }
 
@@ -351,14 +347,15 @@ button:disabled {
   }
 
   .app-topbar {
-    padding: 18px;
-    border-radius: 20px;
     flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+    border-radius: 18px;
   }
 
   .app-topbar-actions {
     width: 100%;
-    align-items: stretch;
+    justify-content: flex-start;
   }
 
   .app-nav {
