@@ -20,6 +20,7 @@
       <label class="compare-control">
         <span>Tri</span>
         <select name="tri" onchange={_changerFiltre} value={state.tri}>
+          <option value="chance">Chance estimee</option>
           <option value="taux">Taux d'acces</option>
           <option value="moyenne">Moyenne au bac</option>
           <option value="capacite">Capacite</option>
@@ -76,7 +77,7 @@
         formations: [],
         note: 17,
         serie: "tech",
-        tri: "taux"
+        tri: "chance"
       },
 
       onMounted() {
@@ -165,6 +166,7 @@
         const copie = formations.slice();
 
         copie.sort((a, b) => {
+          if (tri === "chance") return this._calculChance(b) - this._calculChance(a);
           if (tri === "moyenne") return (b.moyenne_bac || 0) - (a.moyenne_bac || 0);
           if (tri === "capacite") return (b.capacite || 0) - (a.capacite || 0);
           return (b.taux_acces || 0) - (a.taux_acces || 0);

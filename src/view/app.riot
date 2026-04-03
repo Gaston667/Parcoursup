@@ -21,6 +21,14 @@
           >
             Comparaison
           </a>
+          <a
+            if={_aFiche()}
+            href={props.router.creerUrl(_cheminFiche())}
+            class={state.route.name === "formation" ? "app-link active" : "app-link"}
+            onclick={allerFiche}
+          >
+            Fiche formation
+          </a>
 
         </nav>
       </div>
@@ -93,6 +101,26 @@
         return "Navigation";
       },
 
+      _idFiche() {
+        if (this.state.route.name === "formation" && this.state.route.params.id) {
+          return this.state.route.params.id;
+        }
+
+        if (this.state.currentFormation && this.state.currentFormation.id) {
+          return this.state.currentFormation.id;
+        }
+
+        return "";
+      },
+
+      _aFiche() {
+        return !!this._idFiche();
+      },
+
+      _cheminFiche() {
+        return `/formation/${this._idFiche()}`;
+      },
+
       async _majRoute() {
         const route = this.props.router.lireRoute();
         this.update({ route });
@@ -143,6 +171,20 @@
         }
 
         this.props.router.aller("/compare");
+        this._majRoute();
+      },
+
+      allerFiche(e) {
+        if (e) {
+          e.preventDefault();
+        }
+
+        const id = this._idFiche();
+        if (!id) {
+          return;
+        }
+
+        this.props.router.aller(`/formation/${id}`);
         this._majRoute();
       },
 

@@ -11,7 +11,6 @@ export default {
 
     const record = data.results[0];
     const historyRecords = await DepotFormation.chercherHistorique(record.cod_aff_form, 2020);
-
     return ModeleFormation.depuisDonneesApi(record, historyRecords);
   },
 
