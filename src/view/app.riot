@@ -2,22 +2,22 @@
   <div class="app-shell">
     <header class="app-topbar">
       <div class="app-topbar-left">
-        <span class="app-topbar-label">{_getRouteTitle()}</span>
+        <span class="app-topbar-label">{_titrePage()}</span>
       </div>
 
       <div class="app-topbar-actions">
         <nav class="app-nav">
           <a
-            href={props.router.buildPath("/search")}
+            href={props.router.creerUrl("/search")}
             class={state.route.name === "search" ? "app-link active" : "app-link"}
-            onclick={goToSearch}
+            onclick={allerRecherche}
           >
             Recherche
           </a>
           <a
-            href={props.router.buildPath("/compare")}
+            href={props.router.creerUrl("/compare")}
             class={state.route.name === "compare" ? "app-link active" : "app-link"}
-            onclick={goToCompare}
+            onclick={allerComparaison}
           >
             Comparaison
           </a>
@@ -30,8 +30,8 @@
       if={state.route.name === "search"}
       title={props.title}
       searchController={props.searchController}
-      getSelectivityColor={props.getSelectivityColor}
-      onOpenFormation={_openFormation}
+      getCouleurSelectivite={props.getCouleurSelectivite}
+      onOpenFormation={_ouvrirFormation}
     ></search-bar>
 
     <formation-details-view
@@ -40,19 +40,19 @@
       formation={state.currentFormation}
       loading={state.formationLoading}
       compareController={props.compareController}
-      onGoCompare={goToCompare}
+      onGoCompare={allerComparaison}
     ></formation-details-view>
 
     <compare-view
       if={state.route.name === "compare"}
       compareController={props.compareController}
-      onOpenFormation={_openFormation}
+      onOpenFormation={_ouvrirFormation}
     ></compare-view>
 
     <section if={state.route.name === "not-found"} class="route-panel">
       <h3>Page introuvable</h3>
       <p>Cette URL ne correspond a aucune vue de l'application.</p>
-      <button type="button" onclick={goToSearch}>Retour a la recherche</button>
+      <button type="button" onclick={allerRecherche}>Retour a la recherche</button>
     </section>
   </div>
 
@@ -66,18 +66,18 @@
 
       onMounted() {
         this._onPopState = () => {
-          this._synchroniserRoute();
+          this._majRoute();
         };
 
         window.addEventListener("popstate", this._onPopState);
-        this._synchroniserRoute();
+        this._majRoute();
       },
 
       onBeforeUnmount() {
         window.removeEventListener("popstate", this._onPopState);
       },
 
-      _getRouteTitle() {
+      _titrePage() {
         if (this.state.route.name === "formation") {
           return "Fiche formation";
         }
@@ -93,17 +93,12 @@
         return "Navigation";
       },
 
-      _navigate(path) {
-        this.props.router.navigate(path);
-        this._synchroniserRoute();
-      },
-
-      async _synchroniserRoute() {
-        const route = this.props.router.parseRoute();
+      async _majRoute() {
+        const route = this.props.router.lireRoute();
         this.update({ route });
 
         if (route.name === "formation" && route.params.id) {
-          await this._chargerFormation(route.params.id);
+          await this._chargerFiche(route.params.id);
           return;
         }
 
@@ -112,7 +107,7 @@
         }
       },
 
-      async _chargerFormation(codeFormation) {
+      async _chargerFiche(codeFormation) {
         const codeNettoye = decodeURIComponent(String(codeFormation || "")).trim();
         if (!codeNettoye) {
           this.update({ formationLoading: false, currentFormation: null });
@@ -122,7 +117,7 @@
         this.update({ formationLoading: true, currentFormation: null });
 
         try {
-          const formation = await this.props.formationController.getFormationDetailByCode(codeNettoye);
+          const formation = await this.props.formationController.chercherDetailParCode(codeNettoye);
           this.update({ currentFormation: formation });
         } catch (error) {
           console.error("Erreur chargement fiche formation :", error);
@@ -132,30 +127,33 @@
         }
       },
 
-      goToSearch(e) {
+      allerRecherche(e) {
         if (e) {
           e.preventDefault();
         }
 
         this.update({ currentFormation: null, formationLoading: false });
-        this._navigate("/search");
+        this.props.router.aller("/search");
+        this._majRoute();
       },
 
-      goToCompare(e) {
+      allerComparaison(e) {
         if (e) {
           e.preventDefault();
         }
 
-        this._navigate("/compare");
+        this.props.router.aller("/compare");
+        this._majRoute();
       },
 
-      async _openFormation(item) {
+      async _ouvrirFormation(item) {
         const code = item && (item.cod_aff_form || item.id);
         if (!code) {
           return;
         }
 
-        this._navigate(`/formation/${code}`);
+        this.props.router.aller(`/formation/${code}`);
+        this._majRoute();
       }
     }
   </script>

@@ -2,7 +2,7 @@ const URL_API =
   "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/records";
 
 export default {
-  async _recupererJson(url) {
+  async recupererJson(url) {
     const response = await fetch(url);
 
     if (!response.ok) {
@@ -12,10 +12,10 @@ export default {
     return await response.json();
   },
 
-  async searchFormations(query, offset = 0, limit = 20) {
+  async chercherFormations(query, offset = 0, limit = 20) {
     const where = encodeURIComponent(`lib_for_voe_ins like "%${query}%"`);
     const requestUrl = `${URL_API}?limit=${limit}&offset=${offset}&where=${where}`;
-    const data = await this._recupererJson(requestUrl);
+    const data = await this.recupererJson(requestUrl);
 
     return {
       results: data.results || [],
@@ -23,7 +23,7 @@ export default {
     };
   },
 
-  async getFormationHistory(code, startSession = 2020) {
+  async chercherHistorique(code, startSession = 2020) {
     const valeur = String(code || "").trim();
     if (!valeur) {
       return [];
@@ -33,13 +33,13 @@ export default {
     // On recupere donc l'historique par code puis on filtre cote client.
     const where = encodeURIComponent(`cod_aff_form = '${valeur}'`);
     const requestUrl = `${URL_API}?limit=20&order_by=session&where=${where}`;
-    const data = await this._recupererJson(requestUrl);
+    const data = await this.recupererJson(requestUrl);
 
     const results = data.results || [];
     return results.filter(item => Number(item.session) >= Number(startSession));
   },
 
-  async getFormationByCode(code) {
+  async chercherParCode(code) {
     const valeur = String(code || "").trim();
     if (!valeur) {
       return null;
@@ -57,7 +57,7 @@ export default {
     for (const whereRaw of requetes) {
       const where = encodeURIComponent(whereRaw);
       const requestUrl = `${URL_API}?limit=1&where=${where}`;
-      const data = await this._recupererJson(requestUrl);
+      const data = await this.recupererJson(requestUrl);
 
       if (data.results && data.results.length) {
         return data.results[0];

@@ -14,8 +14,8 @@
           <tbody>
             <tr each={point in props.history}>
               <th scope="row">{point.year}</th>
-              <td style={_columnSize(point.tauxAcces)}>
-                <span class="data">{_display(point.tauxAcces)}%</span>
+              <td style={_tailleColonne(point.tauxAcces)}>
+                <span class="data">{_afficherValeur(point.tauxAcces)}%</span>
               </td>
             </tr>
           </tbody>
@@ -28,19 +28,19 @@
         <div class="cp-mentions-grid">
           <div class="cp-mention-column" each={point in props.history}>
             <div class="cp-mention-stack">
-              <div class="cp-mention-segment cp-passable" style={_segmentHeight(point.mentionPassable)}>
+              <div class="cp-mention-segment cp-passable" style={_hauteurSegment(point.mentionPassable)}>
                 <span if={point.mentionPassable}>{point.mentionPassable}%</span>
               </div>
-              <div class="cp-mention-segment cp-ab" style={_segmentHeight(point.mentionAB)}>
+              <div class="cp-mention-segment cp-ab" style={_hauteurSegment(point.mentionAB)}>
                 <span if={point.mentionAB}>{point.mentionAB}%</span>
               </div>
-              <div class="cp-mention-segment cp-b" style={_segmentHeight(point.mentionB)}>
+              <div class="cp-mention-segment cp-b" style={_hauteurSegment(point.mentionB)}>
                 <span if={point.mentionB}>{point.mentionB}%</span>
               </div>
-              <div class="cp-mention-segment cp-tb" style={_segmentHeight(point.mentionTB)}>
+              <div class="cp-mention-segment cp-tb" style={_hauteurSegment(point.mentionTB)}>
                 <span if={point.mentionTB}>{point.mentionTB}%</span>
               </div>
-              <div class="cp-mention-segment cp-tbf" style={_segmentHeight(point.mentionTBF)}>
+              <div class="cp-mention-segment cp-tbf" style={_hauteurSegment(point.mentionTBF)}>
                 <span if={point.mentionTBF}>{point.mentionTBF}%</span>
               </div>
             </div>
@@ -62,16 +62,16 @@
 
   <script>
     export default {
-      _display(value) {
+      _afficherValeur(value) {
         return value == null ? 0 : value;
       },
 
-      _columnSize(value) {
+      _tailleColonne(value) {
         const safeValue = value == null ? 0 : value;
         return `--size:${safeValue / 100}`;
       },
 
-      _segmentHeight(value) {
+      _hauteurSegment(value) {
         const safeValue = value == null ? 0 : value;
         return `height:${safeValue}%`;
       }

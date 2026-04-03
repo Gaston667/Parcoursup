@@ -23,7 +23,7 @@
         </ul>
       </div>
 
-      <button class="fdv-add-btn" onclick={_addToCompare}>
+      <button class="fdv-add-btn" onclick={_ajouterComparaison}>
           Ajouter a la comparaison
         </button>
 
@@ -260,12 +260,12 @@
    <script>
     export default {
 
-      _addToCompare() {
+      _ajouterComparaison() {
         if (!this.props.formation || !this.props.compareController) {
           return;
         }
 
-        this.props.compareController.addFormation(this.props.formation);
+        this.props.compareController.ajouterFormation(this.props.formation);
 
         if (this.props.onGoCompare) {
           this.props.onGoCompare();

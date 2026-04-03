@@ -7,13 +7,13 @@
   <script>
     export default {
       onMounted() {
-        this._initMap();
-        this._renderMarkers();
+        this._initialiserCarte();
+        this._afficherMarqueurs();
       },
 
       onUpdated() {
         if (this.map) {
-          this._renderMarkers();
+          this._afficherMarqueurs();
         }
       },
 
@@ -25,7 +25,7 @@
       },
 
       // Initialisation de la carte
-      _initMap() {
+      _initialiserCarte() {
         const mapElement = this.$(".map-container");
 
         this.map = L.map(mapElement).setView([46.603354, 1.888334], 6);
@@ -38,7 +38,7 @@
       },
 
       // Rendu des marqueurs sur la carte
-      _renderMarkers() {
+      _afficherMarqueurs() {
         const formations = (this.props.results || []).filter(
           item =>
             item.g_olocalisation_des_formations &&

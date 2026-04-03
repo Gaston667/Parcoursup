@@ -1,20 +1,20 @@
-import SearchController from "./SearchController.js";
-import Utils from "./utils/Utils.js";
+import ControleurRecherche from "./ControleurRecherche.js";
+import Utilitaires from "./utils/Utilitaires.js";
 import Router from "./router.js";
-import FormationController from "./FormationController.js"; 
-import CompareController from "./CompareController.js";
+import ControleurFormation from "./ControleurFormation.js";
+import ControleurComparaison from "./ControleurComparaison.js";
 
 await riot.compile();
 
-Router.init();
+Router.demarrer();
 
 riot.mount("app", {
   title: "Open Data Parcoursup",
   router: Router,
-  searchController: SearchController,
-  formationController : FormationController,
-  compareController: CompareController,
-  getSelectivityColor: Utils.getSelectivityColor
+  searchController: ControleurRecherche,
+  formationController: ControleurFormation,
+  compareController: ControleurComparaison,
+  getCouleurSelectivite: Utilitaires.couleurSelectivite
 });
 
 

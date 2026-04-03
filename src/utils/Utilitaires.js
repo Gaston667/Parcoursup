@@ -1,5 +1,5 @@
-export default class Utils {
-  static getSelectivityColor(percentage = 0) {
+export default class Utilitaires {
+  static couleurSelectivite(percentage = 0) {
     const value = Number(percentage) || 0;
 
     if (value < 35) {

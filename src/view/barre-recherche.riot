@@ -10,7 +10,7 @@
       </div>
     </div>
 
-    <form onsubmit={_research}>
+    <form onsubmit={_rechercher}>
       <input type="text" placeholder="Rechercher une formation" />
       <button type="submit">Rechercher</button>
     </form>
@@ -25,22 +25,22 @@
       </div>
 
       <div class="suggestions">
-        <button type="button" class="ghost-button" onclick={() => _applySuggestion("informatique")}>
+        <button type="button" class="ghost-button" onclick={() => _mettreSuggestion("informatique")}>
           Informatique
         </button>
-        <button type="button" class="ghost-button" onclick={() => _applySuggestion("droit")}>
+        <button type="button" class="ghost-button" onclick={() => _mettreSuggestion("droit")}>
           Droit
         </button>
-        <button type="button" class="ghost-button" onclick={() => _applySuggestion("psychologie")}>
+        <button type="button" class="ghost-button" onclick={() => _mettreSuggestion("psychologie")}>
           Psychologie
         </button>
-        <button type="button" class="ghost-button" onclick={() => _applySuggestion("marketing")}>
+        <button type="button" class="ghost-button" onclick={() => _mettreSuggestion("marketing")}>
           Marketing
         </button>
-        <button type="button" class="ghost-button" onclick={() => _applySuggestion("BUT")}>
+        <button type="button" class="ghost-button" onclick={() => _mettreSuggestion("BUT")}>
           BUT
         </button>
-        <button type="button" class="ghost-button" onclick={() => _applySuggestion("licence")}>
+        <button type="button" class="ghost-button" onclick={() => _mettreSuggestion("licence")}>
           Licence
         </button>
       </div>
@@ -63,7 +63,7 @@
     <results-list
       if={state.results.length}
       results={state.results}
-      getSelectivityColor={props.getSelectivityColor}
+      getCouleurSelectivite={props.getCouleurSelectivite}
       onOpenFormation={props.onOpenFormation}
     ></results-list>
 
@@ -72,7 +72,7 @@
     <div if={state.totalPages > 1} class="pagination">
       <button
         type="button"
-        onclick={() => _goToPage(state.currentPage - 1)}
+        onclick={() => _changerPage(state.currentPage - 1)}
         disabled={state.currentPage === 1 || state.loading}
       >
         Precedent
@@ -82,7 +82,7 @@
 
       <button
         type="button"
-        onclick={() => _goToPage(state.currentPage + 1)}
+        onclick={() => _changerPage(state.currentPage + 1)}
         disabled={state.currentPage === state.totalPages || state.loading}
       >
         Suivant
@@ -102,38 +102,38 @@
         loading: false
       },
 
-      _applySuggestion(keyword) {
+      _mettreSuggestion(motCle) {
         const input = this.$("input");
 
         if (!input) {
           return;
         }
 
-        input.value = keyword;
+        input.value = motCle;
         input.focus();
       },
 
-      async _research(e) {
+      async _rechercher(e) {
         e.preventDefault();
-        const query = this.props.searchController.normaliserRequete(this.$("input").value);
+        const query = this.props.searchController.nettoyerTexte(this.$("input").value);
 
         if (!query) {
-          this.update(this.props.searchController.etatInitial());
+          this.update(this.props.searchController.creerEtatInitial());
           return;
         }
 
         this.update({ loading: true, message: query, errorMessage: "" });
-        const nextState = await this.props.searchController.chercherPage(query, 1);
+        const nextState = await this.props.searchController.rechercher(query, 1);
         this.update(nextState);
       },
 
-      async _goToPage(page) {
-        if (!this.props.searchController.peutAllerPage(this.state, page)) {
+      async _changerPage(page) {
+        if (!this.props.searchController.peutChangerPage(this.state, page)) {
           return;
         }
 
         this.update({ loading: true });
-        const nextState = await this.props.searchController.chercherPage(this.state.message, page);
+        const nextState = await this.props.searchController.rechercher(this.state.message, page);
         this.update(nextState);
         window.scrollTo({ top: 0, behavior: "smooth" });
       }

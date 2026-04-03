@@ -19,30 +19,30 @@ function ecrireListe(liste) {
 }
 
 export default {
-  getFormations() {
+  lireFormations() {
     return lireListe();
   },
 
-  addFormation(formation) {
+  ajouterFormation(formation) {
     if (!formation || !formation.id) {
-      return { added: false, list: lireListe() };
+      return lireListe();
     }
 
     const liste = lireListe();
     const existe = liste.some(item => item.id === formation.id);
 
     if (existe) {
-      return { added: false, list: liste };
+      return liste;
     }
 
     const nouvelleListe = [...liste, formation];
     ecrireListe(nouvelleListe);
-    return { added: true, list: nouvelleListe };
+    return nouvelleListe;
   },
 
-  removeFormation(formationId) {
+  supprimerFormation(idFormation) {
     const liste = lireListe();
-    const nouvelleListe = liste.filter(item => item.id !== formationId);
+    const nouvelleListe = liste.filter(item => item.id !== idFormation);
     ecrireListe(nouvelleListe);
     return nouvelleListe;
   }

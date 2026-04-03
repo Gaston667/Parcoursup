@@ -1,8 +1,8 @@
-import FormationRepository from "./model/FormationRepository.js";
+import DepotFormation from "./model/DepotFormation.js";
 
 const TAILLE_PAGE = 20;
 
-function etatInitial() {
+function creerEtatVide() {
   return {
     message: "",
     results: [],
@@ -15,27 +15,27 @@ function etatInitial() {
 }
 
 export default {
-  etatInitial,
+  creerEtatInitial: creerEtatVide,
 
-  normaliserRequete(query) {
-    return (query || "").trim();
+  nettoyerTexte(texte) {
+    return (texte || "").trim();
   },
 
-  peutAllerPage(state, page) {
-    return !state.loading && !!state.message && page >= 1 && page <= state.totalPages;
+  peutChangerPage(etat, page) {
+    return !etat.loading && !!etat.message && page >= 1 && page <= etat.totalPages;
   },
 
-  async chercherPage(query, page = 1) {
-    const requete = this.normaliserRequete(query);
+  async rechercher(texte, page = 1) {
+    const requete = this.nettoyerTexte(texte);
 
     if (!requete) {
-      return etatInitial();
+      return creerEtatVide();
     }
 
     const offset = (page - 1) * TAILLE_PAGE;
 
     try {
-      const data = await FormationRepository.getFormations(requete, offset, TAILLE_PAGE);
+      const data = await DepotFormation.chercherFormations(requete, offset, TAILLE_PAGE);
       const totalPages = data.totalCount > 0 ? Math.ceil(data.totalCount / TAILLE_PAGE) : 0;
 
       return {
@@ -51,7 +51,7 @@ export default {
       console.error("Erreur lors de la recherche :", error);
 
       return {
-        ...etatInitial(),
+        ...creerEtatVide(),
         message: requete,
         errorMessage: "Impossible de charger les formations pour le moment."
       };

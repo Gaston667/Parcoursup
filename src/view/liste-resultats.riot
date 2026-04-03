@@ -16,7 +16,7 @@
         <tr
           each={item in props.results}
           class={(props.onOpenFormation && item.cod_aff_form) || item.lien_form_psup ? "clickable" : ""}
-          onclick={() => _open(item)}
+          onclick={() => _ouvrir(item)}
         >
           <td>{item.g_ea_lib_vx || "—"}</td>
           <td class="name">{item.lib_for_voe_ins || "—"}</td>
@@ -33,7 +33,7 @@
               <div class="bar">
                 <div
                   class="fill"
-                  style="width:{item.taux_acces_ens || 0}%; background-color:{props.getSelectivityColor(item.taux_acces_ens)}"
+                  style="width:{item.taux_acces_ens || 0}%; background-color:{props.getCouleurSelectivite(item.taux_acces_ens)}"
                 ></div>
               </div>
             </div>
@@ -45,7 +45,7 @@
 
   <script>
     export default {
-      _open(item) {
+      _ouvrir(item) {
         if (this.props.onOpenFormation && item.cod_aff_form) {
           this.props.onOpenFormation(item);
           return;

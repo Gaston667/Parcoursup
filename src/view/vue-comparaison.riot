@@ -7,19 +7,19 @@
     <section class="compare-controls">
       <label class="compare-control">
         <span>Note</span>
-        <input type="number" min="0" max="20" step="0.5" value={state.note} oninput={_setNote} />
+        <input type="number" name="note" min="0" max="20" step="0.5" value={state.note} oninput={_changerFiltre} />
       </label>
 
       <div class="compare-control compare-series">
         <span>Serie</span>
-        <label><input type="radio" name="serie" value="gen" checked={state.serie === "gen"} onchange={_setSerie} /> Gen</label>
-        <label><input type="radio" name="serie" value="tech" checked={state.serie === "tech"} onchange={_setSerie} /> Techno</label>
-        <label><input type="radio" name="serie" value="pro" checked={state.serie === "pro"} onchange={_setSerie} /> Pro</label>
+        <label><input type="radio" name="serie" value="gen" checked={state.serie === "gen"} onchange={_changerFiltre} /> Gen</label>
+        <label><input type="radio" name="serie" value="tech" checked={state.serie === "tech"} onchange={_changerFiltre} /> Techno</label>
+        <label><input type="radio" name="serie" value="pro" checked={state.serie === "pro"} onchange={_changerFiltre} /> Pro</label>
       </div>
 
       <label class="compare-control">
         <span>Tri</span>
-        <select onchange={_setTri} value={state.tri}>
+        <select name="tri" onchange={_changerFiltre} value={state.tri}>
           <option value="taux">Taux d'acces</option>
           <option value="moyenne">Moyenne au bac</option>
           <option value="capacite">Capacite</option>
@@ -34,17 +34,17 @@
     </p>
 
     <section if={state.formations.length}>
-      <article class="compare-group" each={groupe in _groupes()}>
+      <article class="compare-group" each={groupe in _groupesFormations()}>
         <h4 class="compare-group-title">{groupe.type}</h4>
 
         <section class="compare-subgroup" each={bloc in groupe.blocs}>
           <h5>{bloc.sousType} <span class="compare-badge">{bloc.items.length}</span></h5>
 
           <div class="compare-grid">
-            <article class={_classeCarte(formation)} each={formation in bloc.items}>
-              <button class="compare-remove" type="button" value={formation.id} onclick={_remove}>x</button>
+            <article class={_classeChance(formation)} each={formation in bloc.items}>
+              <button class="compare-remove" type="button" value={formation.id} onclick={_supprimer}>x</button>
 
-              <button class="compare-name" type="button" value={formation.id} onclick={_openFormation}>
+              <button class="compare-name" type="button" value={formation.id} onclick={_ouvrirFormation}>
                 {formation.etablissement} - {formation.nom}
               </button>
 
@@ -52,16 +52,16 @@
                 <li>Capacite : {formation.capacite || "-"}</li>
                 <li>Taux d'acces : {formation.taux_acces || 0}%</li>
                 <li>Moyenne au bac : {formation.moyenne_bac || "-"}</li>
-                <li>Integres : {_totalAcceptes(formation)}</li>
-                <li>Total : {_totalVoeux(formation)}</li>
-                <li>Neo bacheliers : {_nombreEtPourcentage(formation.neo_bacheliers, formation.pct_neo_bacheliers)}</li>
-                <li>Generaux : {_nombreEtPourcentage(formation.admis_gen, formation.pct_gen)}</li>
-                <li>Technologiques : {_nombreEtPourcentage(formation.admis_tech, formation.pct_tech)}</li>
-                <li>Professionnels : {_nombreEtPourcentage(formation.admis_pro, formation.pct_pro)}</li>
+                <li>Integres : {formation && formation.total ? formation.total.acceptes || "-" : "-"}</li>
+                <li>Total : {formation && formation.total ? formation.total.voeux || "-" : "-"}</li>
+                <li>Neo bacheliers : {_texteNombrePourcentage(formation.neo_bacheliers, formation.pct_neo_bacheliers)}</li>
+                <li>Generaux : {_texteNombrePourcentage(formation.admis_gen, formation.pct_gen)}</li>
+                <li>Technologiques : {_texteNombrePourcentage(formation.admis_tech, formation.pct_tech)}</li>
+                <li>Professionnels : {_texteNombrePourcentage(formation.admis_pro, formation.pct_pro)}</li>
               </ul>
 
               <p class="compare-estimation">
-                Chance estimee : <strong>{_estimer(formation)}%</strong>
+                Chance estimee : <strong>{_calculChance(formation)}%</strong>
               </p>
             </article>
           </div>
@@ -80,43 +80,41 @@
       },
 
       onMounted() {
-        this._chargerFormations();
+        this._charger();
       },
 
-      _chargerFormations() {
+      _charger() {
         const controller = this.props.compareController;
         if (!controller) {
           this.update({ formations: [] });
           return;
         }
 
-        this.update({ formations: controller.getFormations() });
+        this.update({ formations: controller.lireFormations() });
       },
 
-      _setNote(e) {
-        this.update({ note: parseFloat(e.target.value) || 0 });
+      _changerFiltre(e) {
+        const champ = e.target.name;
+        if (champ === "note") {
+          this.update({ note: parseFloat(e.target.value) || 0 });
+          return;
+        }
+
+        this.update({ [champ]: e.target.value });
       },
 
-      _setSerie(e) {
-        this.update({ serie: e.target.value });
-      },
-
-      _setTri(e) {
-        this.update({ tri: e.target.value });
-      },
-
-      _remove(e) {
+      _supprimer(e) {
         const id = e.target.value;
         const controller = this.props.compareController;
         if (!id || !controller) {
           return;
         }
 
-        const formations = controller.removeFormation(id);
+        const formations = controller.supprimerFormation(id);
         this.update({ formations });
       },
 
-      _openFormation(e) {
+      _ouvrirFormation(e) {
         const id = e.target.value;
         if (!id || !this.props.onOpenFormation) {
           return;
@@ -130,15 +128,7 @@
         this.props.onOpenFormation(formation);
       },
 
-      _totalVoeux(formation) {
-        return formation && formation.total ? formation.total.voeux || "-" : "-";
-      },
-
-      _totalAcceptes(formation) {
-        return formation && formation.total ? formation.total.acceptes || "-" : "-";
-      },
-
-      _nombreEtPourcentage(nombre, pourcentage) {
+      _texteNombrePourcentage(nombre, pourcentage) {
         const n = Math.round(Number(nombre) || 0);
         const p = Math.round(Number(pourcentage) || 0);
 
@@ -149,7 +139,7 @@
         return `${n} (${p}%)`;
       },
 
-      _estimer(formation) {
+      _calculChance(formation) {
         const taux = formation.taux_acces || 0;
         const note = this.state.note || 0;
 
@@ -163,14 +153,14 @@
         return Math.max(1, Math.min(99, estimation));
       },
 
-      _classeCarte(formation) {
-        const estimation = this._estimer(formation);
+      _classeChance(formation) {
+        const estimation = this._calculChance(formation);
         if (estimation < 35) return "compare-card compare-card-low";
         if (estimation < 70) return "compare-card compare-card-mid";
         return "compare-card compare-card-high";
       },
 
-      _trier(formations) {
+      _trierFormations(formations) {
         const tri = this.state.tri;
         const copie = formations.slice();
 
@@ -183,25 +173,15 @@
         return copie;
       },
 
-      _type(formation) {
-        const nom = formation && formation.nom ? formation.nom : "";
-        const morceaux = nom.split(" - ").filter(Boolean);
-        return morceaux[0] || "Autres";
-      },
-
-      _sousType(formation) {
-        const nom = formation && formation.nom ? formation.nom : "";
-        const morceaux = nom.split(" - ").filter(Boolean);
-        return morceaux[1] || "General";
-      },
-
-      _groupes() {
+      _groupesFormations() {
         const groupes = {};
-        const liste = this._trier(this.state.formations);
+        const liste = this._trierFormations(this.state.formations);
 
         liste.forEach(formation => {
-          const type = this._type(formation);
-          const sousType = this._sousType(formation);
+          const nom = formation && formation.nom ? formation.nom : "";
+          const morceaux = nom.split(" - ").filter(Boolean);
+          const type = morceaux[0] || "Autres";
+          const sousType = morceaux[1] || "General";
 
           if (!groupes[type]) {
             groupes[type] = {};

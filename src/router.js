@@ -12,7 +12,7 @@ function normaliser(path) {
 const Router = {
   basePath: "",
 
-  _extraireRoute(pathname) {
+  _lireCheminRoutable(pathname) {
     const path = normaliser(pathname);
     const segments = path.split("/").filter(Boolean);
     const indexRoute = segments.findIndex(segment => ROUTES.includes(segment));
@@ -29,12 +29,12 @@ const Router = {
     return `/${segments.slice(indexRoute).join("/")}`;
   },
 
-  init() {
-    this._extraireRoute(window.location.pathname);
+  demarrer() {
+    this._lireCheminRoutable(window.location.pathname);
   },
 
-  parseRoute() {
-    const route = this._extraireRoute(window.location.pathname);
+  lireRoute() {
+    const route = this._lireCheminRoutable(window.location.pathname);
 
     if (route === "/" || route === "/search") {
       return { name: "search", params: {} };
@@ -51,13 +51,13 @@ const Router = {
     return { name: "not-found", params: {} };
   },
 
-  buildPath(routePath) {
+  creerUrl(routePath) {
     const route = normaliser(routePath);
     return route === "/" ? this.basePath || "/" : `${this.basePath}${route}`;
   },
 
-  navigate(routePath) {
-    history.pushState({}, "", this.buildPath(routePath));
+  aller(routePath) {
+    history.pushState({}, "", this.creerUrl(routePath));
   }
 };
 
