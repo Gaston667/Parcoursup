@@ -21,7 +21,7 @@ EPIC concernés :
 | US2  | ResultsList.riot | 🟩 | D |
 | US11 | ApiService.js | 🟩 | D |
 | US13 | FormationRepository.js, Formation.js | 🟩 | A |
-| US12 | router.js, App.riot | 🟥 | D |
+| US12 | router.js, App.riot | 🟩 | D |
 
 ### Résumé des US du sprint 1
 - **US1** : Implémentation de la recherche par mots-clés via API.
