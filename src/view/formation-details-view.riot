@@ -23,6 +23,10 @@
         </ul>
       </div>
 
+      <button class="fdv-add-btn" onclick={_addToEstimator}>
+          Ajouter à l’estimateur
+        </button>
+
       <div if={props.formation.remplissage && props.formation.remplissage.length} class="fdv-remplissage">
         <h4>Vitesse de remplissage</h4>
         <ul class="fdv-timeline">
@@ -248,4 +252,27 @@
     </section>
 
   </div>
+
+   <script>
+    export default {
+
+      _addToEstimator() {
+      const f = this.props.formation;
+      if (!f) return;
+
+  const existing =  JSON.parse(localStorage.getItem("estimator_formations") || "[]");
+
+    const already = existing.some(x => x.id === f.id);
+    if (already) return;
+
+    existing.push(f);
+
+  localStorage.setItem("estimator_formations",JSON.stringify(existing));
+
+}
+    }
+  </script>
+
+
+
 </formation-details-view>

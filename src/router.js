@@ -1,4 +1,4 @@
-const KNOWN_ROUTES = ["search", "formation", "compare"];
+const KNOWN_ROUTES = ["search", "formation", "compare","estimator"];
 
 const Router = {
   basePath: "",
@@ -41,6 +41,10 @@ const Router = {
     if (routePath === "/compare") {
       return { name: "compare", params: {} };
     }
+
+    if (routePath === "/estimator") {
+    return { name: "estimator", params: {} };
+}
 
     if (routePath.startsWith("/formation/")) {
       const id = routePath.split("/")[2];

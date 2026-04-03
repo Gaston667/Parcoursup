@@ -1,0 +1,282 @@
+<chance-estimator-view>
+
+  <div class="est-wrap">
+
+    <div class="est-header">
+      <p class="est-eyebrow">Outil d'estimation</p>
+      <h2 class="est-title">Vos chances d'intégration</h2>
+      <p class="est-subtitle">
+        Renseignez votre profil pour estimer vos chances d'admission dans cette formation,
+        d'après les données réelles de la session Parcoursup.
+      </p>
+    </div>
+
+    <!-- Formulaire -->
+    <div class="est-form">
+
+      <!-- Série du bac -->
+      <div class="est-field">
+        <label class="est-label">Votre série de bac</label>
+        <div class="est-radio-group">
+          <label class="est-radio" each={serie in state.series}>
+            <input
+              type="radio"
+              name="serie"
+              value={serie.value}
+              checked={state.serie === serie.value}
+              onchange={() => _setSerie(serie.value)}
+            />
+            <span class="est-radio-box">
+              <span class="est-radio-dot"></span>
+            </span>
+            <span class="est-radio-label">{serie.label}</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Moyenne -->
+      <div class="est-field">
+        <label class="est-label">
+          Votre moyenne en terminale
+          <span class="est-moyenne-val">{state.moyenne}/20</span>
+        </label>
+        <div class="est-slider-wrap">
+          <span class="est-slider-bound">0</span>
+          <input
+            type="range"
+            class="est-slider"
+            min="0"
+            max="20"
+            step="0.5"
+            value={state.moyenne}
+            oninput={_setMoyenne}
+          />
+          <span class="est-slider-bound">20</span>
+        </div>
+        <div class="est-mention-badge class-{_getMentionClass(state.moyenne)}">
+          {_getMentionLabel(state.moyenne)}
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="est-btn"
+        onclick={_compute}
+        disabled={!props.formation}
+      >
+        Estimer mes chances
+      </button>
+
+      <p if={!props.formation} class="est-no-formation">
+        ⚠️ Sélectionnez d'abord une formation depuis la recherche.
+      </p>
+    </div>
+
+    <!-- Résultat -->
+    <div if={state.result} class="est-result">
+
+      <div class="est-result-header">
+        <span class="est-result-formation">{props.formation.nom}</span>
+      </div>
+
+      <!-- Jauge principale -->
+      <div class="est-gauge-wrap">
+        <svg class="est-gauge-svg" viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg">
+          <!-- Arc fond -->
+          <path
+            d="M 20 100 A 80 80 0 0 1 180 100"
+            fill="none"
+            stroke="#e8ede8"
+            stroke-width="16"
+            stroke-linecap="round"
+          />
+          <!-- Arc coloré -->
+          <path
+            d="M 20 100 A 80 80 0 0 1 180 100"
+            fill="none"
+            stroke={state.result.color}
+            stroke-width="16"
+            stroke-linecap="round"
+            stroke-dasharray={_gaugeArc(state.result.pct)}
+            stroke-dashoffset="0"
+            class="est-gauge-arc"
+          />
+          <!-- Valeur centrale -->
+          <text x="100" y="88" text-anchor="middle" class="est-gauge-pct">{state.result.pct}%</text>
+          <text x="100" y="104" text-anchor="middle" class="est-gauge-lbl">{state.result.label}</text>
+        </svg>
+      </div>
+
+      <!-- Détail de l'analyse -->
+      <div class="est-details">
+
+        <div class="est-detail-card">
+          <span class="est-detail-icon">🎓</span>
+          <div>
+            <p class="est-detail-title">Votre série dans les admis</p>
+            <p class="est-detail-val">{state.result.pctSerie}% des admis ont votre type de bac</p>
+          </div>
+        </div>
+
+        <div class="est-detail-card">
+          <span class="est-detail-icon">📊</span>
+          <div>
+            <p class="est-detail-title">Votre mention dans les admis</p>
+            <p class="est-detail-val">{state.result.pctMention}% des admis ont votre mention ou mieux</p>
+          </div>
+        </div>
+
+        <div class="est-detail-card">
+          <span class="est-detail-icon">🎯</span>
+          <div>
+            <p class="est-detail-title">Taux d'accès global</p>
+            <p class="est-detail-val">
+              {props.formation.taux_acces != null ? props.formation.taux_acces + "% des candidats obtiennent une proposition" : "Non disponible"}
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="est-disclaimer">
+        ⚠️ Cette estimation est indicative. Elle est calculée à partir du profil statistique
+        des admis de la session précédente et ne préjuge pas de la décision de l'établissement.
+      </p>
+
+    </div>
+
+  </div>
+
+  <script>
+    export default {
+      state: {
+        serie: "gen",
+        moyenne: 12,
+        result: null,
+        series: [
+          { value: "gen",  label: "Générale" },
+          { value: "tech", label: "Technologique" },
+          { value: "pro",  label: "Professionnelle" },
+          { value: "aut",  label: "Autre" },
+        ],
+      },
+
+      _setSerie(val) {
+        this.update({ serie: val, result: null });
+      },
+
+      _setMoyenne(e) {
+        this.update({ moyenne: parseFloat(e.target.value), result: null });
+      },
+
+      // Retourne la mention correspondant à une moyenne
+      _getMentionClass(moy) {
+        if (moy >= 18) return "tbf";
+        if (moy >= 16) return "tb";
+        if (moy >= 14) return "b";
+        if (moy >= 12) return "ab";
+        if (moy >= 10) return "p";
+        return "insuf";
+      },
+
+      _getMentionLabel(moy) {
+        if (moy >= 18) return "Très bien avec félicitations";
+        if (moy >= 16) return "Très bien";
+        if (moy >= 14) return "Bien";
+        if (moy >= 12) return "Assez bien";
+        if (moy >= 10) return "Passable";
+        return "Insuffisant";
+      },
+
+      // Calcule le dasharray SVG pour l'arc de jauge (demi-cercle = ~251px de périmètre / 2)
+      _gaugeArc(pct) {
+        const total = 251.2; // périmètre arc 80px radius * PI
+        const half  = total / 2;
+        const fill  = (pct / 100) * half;
+        return `${fill} ${total}`;
+      },
+
+      _compute() {
+        const f = this.props.formation;
+        if (!f) return;
+
+        const moy   = this.state.moyenne;
+        const serie = this.state.serie;
+
+        // ── 1. Score série ──────────────────────────────────────────
+        // % des admis qui ont la même série → représente l'attractivité de ce profil
+        const serieMap = {
+          gen:  f.pct_gen  ?? 0,
+          tech: f.pct_tech ?? 0,
+          pro:  f.pct_pro  ?? 0,
+          aut:  f.pct_aut  ?? 0,
+        };
+        const pctSerie = serieMap[serie] ?? 0;
+
+        // Facteur série : si la série est sur-représentée → favorable
+        // On normalise par rapport à la moyenne nationale approximative
+        const serieNat = { gen: 65, tech: 20, pro: 10, aut: 5 };
+        const serieRatio = pctSerie / (serieNat[serie] || 10);
+        // Clamp entre 0.2 et 2
+        const serieScore = Math.min(2, Math.max(0.2, serieRatio));
+
+        // ── 2. Score mention ────────────────────────────────────────
+        // % cumulé des admis ayant au moins la même mention
+        const mentionClass = this._getMentionClass(moy);
+        let pctMention = 0;
+
+        if (mentionClass === "tbf") {
+          pctMention = f.pct_tbf ?? 0;
+        } else if (mentionClass === "tb") {
+          pctMention = (f.pct_tbf ?? 0) + (f.pct_tb ?? 0);
+        } else if (mentionClass === "b") {
+          pctMention = (f.pct_tbf ?? 0) + (f.pct_tb ?? 0) + (f.pct_b ?? 0);
+        } else if (mentionClass === "ab") {
+          pctMention = (f.pct_tbf ?? 0) + (f.pct_tb ?? 0) + (f.pct_b ?? 0) + (f.pct_ab ?? 0);
+        } else {
+          pctMention = 100; // Passable ou moins → tous les admis ont au moins ce niveau
+        }
+        pctMention = Math.min(100, Math.round(pctMention));
+
+        // Score mention : part des admis avec ce niveau de mention
+        // Plus le % est élevé, plus ce niveau est représenté → favorable
+        const mentionScore = pctMention / 100;
+
+        // ── 3. Taux d'accès de base ─────────────────────────────────
+        const tauxAcces = f.taux_acces ?? 50; // fallback 50% si inconnu
+
+        // ── 4. Score final ──────────────────────────────────────────
+        // Formule : taux_accès × facteur_série × facteur_mention
+        // On ajuste pour que le résultat reste dans [1, 99]
+        let score = tauxAcces * serieScore * mentionScore;
+        score = Math.round(Math.min(99, Math.max(1, score)));
+
+        // ── 5. Label et couleur ─────────────────────────────────────
+        let label, color;
+        if (score >= 70) {
+          label = "Très favorable";
+          color = "#0f766e";
+        } else if (score >= 45) {
+          label = "Favorable";
+          color = "#65a30d";
+        } else if (score >= 25) {
+          label = "Incertain";
+          color = "#d97706";
+        } else {
+          label = "Difficile";
+          color = "#b5473a";
+        }
+
+        this.update({
+          result: {
+            pct:        score,
+            label,
+            color,
+            pctSerie:   Math.round(pctSerie),
+            pctMention,
+          }
+        });
+      }
+    }
+  </script>
+</chance-estimator-view>

@@ -30,6 +30,13 @@
           >
             Comparaison
           </a>
+
+          <a href={props.router.buildPath("/estimator")}
+          class={state.route.name === "estimator" ? "app-link active" : "app-link"}
+          onclick={goToEstimator}>
+          Estimation
+          </a>
+
           <span
             if={state.route.name === "formation"}
             class="app-link active app-link-static"
@@ -60,6 +67,11 @@
       if={state.route.name === "compare"}
       onBack={goToSearch}
     ></compare-view>
+
+  <chance-estimator-view
+  if={state.route.name === "estimator"}
+  formation={state.currentFormation}
+  ></chance-estimator-view>
 
     <section if={state.route.name === "not-found"} class="route-panel">
       <h3>Page introuvable</h3>
@@ -118,6 +130,12 @@
         this.update({ currentFormation: null, formationLoading: false });
         this._navigate("/search");
       },
+
+      goToEstimator(e) {
+      e.preventDefault();
+      this._navigate("/estimator");
+},
+
 
       goToCompare(e) {
         e.preventDefault();

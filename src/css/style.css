@@ -735,3 +735,366 @@ td {
 .charts-css td {
   transition: all 0.3s ease;
 }
+
+/* ───────────────────────────────────────────
+   ESTIMATOR VIEW
+   À ajouter à la fin de style.css
+─────────────────────────────────────────── */
+
+.est-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px;
+  border: 1px solid rgba(17, 94, 89, 0.08);
+  border-radius: 24px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+/* ── Header ── */
+.est-header {
+  margin-bottom: 2rem;
+}
+
+.est-eyebrow {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+
+.est-title {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin: 0 0 10px;
+}
+
+.est-subtitle {
+  max-width: 620px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ── Formulaire ── */
+.est-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  max-width: 600px;
+}
+
+.est-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.est-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ── Radios série ── */
+.est-radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.est-radio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+  background: var(--panel-strong);
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.est-radio:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.est-radio input[type="radio"] {
+  display: none;
+}
+
+.est-radio-box {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 140ms ease;
+  flex-shrink: 0;
+}
+
+.est-radio-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.est-radio input[type="radio"]:checked ~ .est-radio-box {
+  border-color: var(--accent);
+}
+
+.est-radio input[type="radio"]:checked ~ .est-radio-box .est-radio-dot {
+  opacity: 1;
+}
+
+.est-radio input[type="radio"]:checked ~ .est-radio-label {
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+.est-radio-label {
+  font-size: 0.88rem;
+  color: var(--text);
+  transition: color 140ms ease;
+}
+
+/* ── Slider moyenne ── */
+.est-moyenne-val {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.est-slider-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.est-slider-bound {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  min-width: 20px;
+  text-align: center;
+}
+
+.est-slider {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+  outline: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.est-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.35);
+  transition: transform 120ms ease;
+}
+
+.est-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.est-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.35);
+}
+
+/* ── Badge mention ── */
+.est-mention-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  width: fit-content;
+  transition: background 200ms ease, color 200ms ease;
+}
+
+.est-mention-badge.class-tbf { background: #d1fae5; color: #065f46; }
+.est-mention-badge.class-tb  { background: #dcfce7; color: #166534; }
+.est-mention-badge.class-b   { background: #fef9c3; color: #854d0e; }
+.est-mention-badge.class-ab  { background: #ffedd5; color: #9a3412; }
+.est-mention-badge.class-p   { background: #fee2e2; color: #991b1b; }
+.est-mention-badge.class-insuf { background: #f1f5f9; color: var(--muted); }
+
+/* ── Bouton estimer ── */
+.est-btn {
+  align-self: flex-start;
+  padding: 14px 28px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.est-btn:hover:not(:disabled) {
+  background: var(--accent-strong);
+  transform: translateY(-2px);
+}
+
+.est-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.est-no-formation {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ── Résultat ── */
+.est-result {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 2px solid var(--line);
+  animation: est-fadein 0.4s ease;
+}
+
+@keyframes est-fadein {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.est-result-header {
+  margin-bottom: 1.25rem;
+}
+
+.est-result-formation {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  padding: 5px 12px;
+  border-radius: 8px;
+}
+
+/* ── Jauge SVG ── */
+.est-gauge-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 0.5rem 0 1.5rem;
+}
+
+.est-gauge-svg {
+  width: 220px;
+  height: 120px;
+  overflow: visible;
+}
+
+.est-gauge-arc {
+  transition: stroke-dasharray 0.7s cubic-bezier(0.34, 1.56, 0.64, 1),
+              stroke 0.4s ease;
+}
+
+.est-gauge-pct {
+  font-size: 28px;
+  font-weight: 800;
+  fill: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.est-gauge-lbl {
+  font-size: 10px;
+  font-weight: 600;
+  fill: var(--muted);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ── Cartes détail ── */
+.est-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.est-detail-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  background: var(--panel-strong);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.est-detail-icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.est-detail-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 0 0 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.est-detail-val {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+}
+
+.est-disclaimer {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.6;
+  padding: 12px 16px;
+  background: var(--panel-strong);
+  border-radius: 10px;
+  border-left: 3px solid var(--line);
+  margin: 0;
+}
+
+@media (max-width: 580px) {
+  .est-wrap  { padding: 20px; border-radius: 20px; }
+  .est-title { font-size: 1.6rem; }
+  .est-radio-group { flex-direction: column; }
+  .est-btn   { width: 100%; text-align: center; }
+}
