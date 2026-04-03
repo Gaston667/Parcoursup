@@ -28,6 +28,8 @@
     <formation-details-view
       if={state.route.name === "formation"}
       formationId={state.route.params.id}
+      formation={state.currentFormation}
+      loading={state.formationLoading}
       onBack={goToSearch}
     ></formation-details-view>
 
@@ -46,7 +48,9 @@
   <script>
     export default {
       state: {
-        route: { name: "search", params: {} }
+        route: { name: "search", params: {} },
+        currentFormation : null,
+        formationLoading : false
       },
 
       onMounted() {
@@ -80,12 +84,16 @@
         this._navigate("/compare");
       },
 
-      _openFormation(item) {
+      async _openFormation(item) {
         if (!item || !item.cod_aff_form) {
           return;
         }
 
+        this.update({formationLoading : true,currentFormation: null});
         this._navigate(`/formation/${item.cod_aff_form}`);
+
+        const formation = await this.props.formationController.getFormationDetail(item.lib_for_voe_ins);
+        this.update({currentFormation : formation,formationLoading: false});
       }
     }
   </script>

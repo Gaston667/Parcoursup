@@ -1,202 +1,270 @@
-<!--LES VALEURS MIS A ZERO SERONT A CHANGER !!-->
-<!-- TERMINEZ CE COMPOSANT-->
-
 <formation-details-view>
-  <section if={!props.formation && props.formationId} class="route-panel">
-    <h3>Fiche formation</h3>
-    <p>Formation selectionnee : {props.formationId}</p>
-    <p>Le chargement detaille sera branche ici avec FormationController.</p>
-    <button type="button" onclick={_goBack}>Retour a la recherche</button>
+
+  <!-- Chargement -->
+  <div if={props.loading} class="fdv-loading">
+    <p>Chargement de la formation…</p>
+  </div>
+
+  <!-- Introuvable -->
+  <section if={!props.formation && !props.loading} class="fdv-notfound">
+    <p>Formation introuvable.</p>
+    <button type="button" onclick={_goBack}>← Retour à la recherche</button>
   </section>
 
-  <div if={props.formation} class="details-container">
+  <!-- Contenu principal -->
+  <div if={props.formation} class="fdv-wrap">
 
-    <h2>{props.formation.nom}</h2>
+    <!-- EN-TÊTE -->
+    <div class="fdv-header">
+      <div class="fdv-header-left">
+        <p class="fdv-breadcrumb">Formation</p>
+        <h1 class="fdv-title">{props.formation.nom}</h1>
+        <ul class="fdv-meta">
+          <li>Ville : <strong>{props.formation.ville}</strong></li>
+          <li>Département : <strong>{props.formation.departement}</strong></li>
+          <li>Académie : <strong>{props.formation.academie}</strong></li>
+          <li if={props.formation.statut}>{props.formation.statut}</li>
+          <li>Capacité : <strong>{props.formation.capacite}</strong></li>
+        </ul>
+      </div>
 
-    <p class="subtitle">
-      {props.formation.etablissement} — {props.formation.ville}
-    </p>
+      <!-- Vitesse de remplissage -->
+      <div if={props.formation.remplissage && props.formation.remplissage.length} class="fdv-remplissage">
+        <h4>Vitesse de remplissage</h4>
+        <ul class="fdv-timeline">
+          <li each={r in props.formation.remplissage}>
+            <span class="fdv-dot"></span>
+            <div class="fdv-tl-text">
+              <span class="fdv-tl-label">{r.label}</span>
+              <span class="fdv-tl-pct">{r.pct}%</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
 
-    <p>Ville : </p>
-    <p>Département : </p>
-    <p>Académie : </p>
-
-    <p>Capacité : </p>
-
-    <h3>Phase principale d'admission</h3>
-
-    <table>
-      <thead>
-        <tr>
-          <th>Bac</th>
-          <th>Voeux</th>
-          <th>Classés</th>
-          <th>Propositions</th>
-          <th>Acceptés</th>
-        </tr>
-      </thead>
-
-      <tbody>
-        <tr each={item in props.formation.admission}>
-          <td>Général</td>
-          <td>{item.voeux || 0}</td>
-          <td>{item.classes || 0}</td>
-          <td>{item.propositions || 0}</td>
-          <td>{item.acceptes || 0}</td>
-        </tr>
-
-         <tr each={item in props.formation.admission}>
-          <td>Techno</td>
-          <td>0</td>
-          <td>0</td>
-          <td>0</td>
-          <td>0</td>
-        </tr>
-
-        <tr each={item in props.formation.admission}>
-              <td>Pro</td>
-              <td>0</td>
-              <td>0</td>
-              <td>0</td>
-              <td>0</td>
-            </tr>
-
-        <tr each={item in props.formation.admission}>
-              <td>Autres</td>
-              <td>0</td>
-              <td>0</td>
-              <td>0</td>
-              <td>0</td>
-            </tr>
-
-        <tr>
-          <td>Total</td>
-          <td>{props.formation.total.voeux}</td>
-          <td>{props.formation.total.classes}</td>
-          <td>{props.formation.total.propositions}</td>
-          <td>{props.formation.total.acceptes}</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="phase-card secondary">
-        <h3>Phase complémentaire d'admission</h3>
-
-        <table>
+    <!-- PHASE PRINCIPALE -->
+    <section class="fdv-section">
+      <h2>Phase principale d'admission</h2>
+      <div class="fdv-table-wrap">
+        <table class="fdv-table">
           <thead>
             <tr>
-              <th>Bac</th>
-              <th>Voeux</th>
-              <th>Classés</th>
-              <th>Propositions</th>
-              <th>Acceptés</th>
+              <th>Bac</th><th>Vœux</th><th>Classés</th><th>Propositions</th><th>Acceptés</th>
             </tr>
           </thead>
-
           <tbody>
-            <tr>
-              <td>Général</td>
-              <td>{props.formation.voe_gen_comp || 0}</td>
-              <td>{props.formation.cla_gen_comp || 0}</td>
-              <td>{props.formation.prop_gen_comp || 0}</td>
-              <td>{props.formation.acc_gen_comp || 0}</td>
+            <tr each={item in props.formation.admission}>
+              <td>{item.bac}</td>
+              <td>{item.voeux ?? "—"}</td>
+              <td>{item.classes ?? "—"}</td>
+              <td>{item.propositions ?? "—"}</td>
+              <td>{item.acceptes ?? "—"}</td>
             </tr>
-
-            <tr>
-              <td>Techno</td>
-              <td>{props.formation.voe_tech_comp || 0}</td>
-              <td>{props.formation.cla_tech_comp || 0}</td>
-              <td>{props.formation.prop_tech_comp || 0}</td>
-              <td>{props.formation.acc_tech_comp || 0}</td>
-            </tr>
-
-            <tr>
-              <td>Pro</td>
-              <td>{props.formation.voe_pro_comp || 0}</td>
-              <td>{props.formation.cla_pro_comp || 0}</td>
-              <td>{props.formation.prop_pro_comp || 0}</td>
-              <td>{props.formation.acc_pro_comp || 0}</td>
-            </tr>
-
-            <tr>
-              <td>Autres</td>
-              <td>{props.formation.voe_aut_comp || 0}</td>
-              <td>{props.formation.cla_aut_comp || 0}</td>
-              <td>{props.formation.prop_aut_comp || 0}</td>
-              <td>{props.formation.acc_aut_comp || 0}</td>
-            </tr>
-
-            <tr class="total-row">
+            <tr class="fdv-total-row">
               <td><strong>Total</strong></td>
-              <td>{props.formation.voe_tot_comp || 0}</td>
-              <td>{props.formation.cla_tot_comp || 0}</td>
-              <td>{props.formation.prop_tot_comp || 0}</td>
-              <td>{props.formation.acc_tot_comp || 0}</td>
+              <td>{props.formation.total.voeux ?? "—"}</td>
+              <td>{props.formation.total.classes ?? "—"}</td>
+              <td>{props.formation.total.propositions ?? "—"}</td>
+              <td>{props.formation.total.acceptes ?? "—"}</td>
             </tr>
           </tbody>
         </table>
+      </div>
+    </section>
+
+    <!-- PHASE COMPLÉMENTAIRE -->
+    <section class="fdv-section">
+      <h2>Phase complémentaire d'admission</h2>
+      <div class="fdv-table-wrap">
+        <table class="fdv-table">
+          <thead>
+            <tr>
+              <th>Bac</th><th>Vœux</th><th>Classés</th><th>Propositions</th><th>Acceptés</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr each={item in props.formation.admission_comp}>
+              <td>{item.bac}</td>
+              <td>{item.voeux ?? "—"}</td>
+              <td>{item.classes ?? "—"}</td>
+              <td>{item.propositions ?? "—"}</td>
+              <td>{item.acceptes ?? "—"}</td>
+            </tr>
+            <tr class="fdv-total-row">
+              <td><strong>Total</strong></td>
+              <td>{props.formation.total_comp.voeux ?? "—"}</td>
+              <td>{props.formation.total_comp.classes ?? "—"}</td>
+              <td>{props.formation.total_comp.propositions ?? "—"}</td>
+              <td>{props.formation.total_comp.acceptes ?? "—"}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PROFIL DES ADMIS -->
+    <section class="fdv-section">
+      <h2>Profil des admis</h2>
+
+      <div class="fdv-charts-grid">
+
+        <!-- Sexe -->
+        <div class="fdv-chart-card">
+          <h4>Sexe</h4>
+          <div class="fdv-bars">
+            <div class="fdv-bar-col">
+              <div class="fdv-bar-track">
+                <div class="fdv-bar-fill" style="height:{props.formation.pct_f || 0}%"></div>
+              </div>
+              <span class="fdv-bar-pct">{props.formation.pct_f ?? 0}%</span>
+              <span class="fdv-bar-lbl">Femme</span>
+            </div>
+            <div class="fdv-bar-col">
+              <div class="fdv-bar-track">
+                <div class="fdv-bar-fill" style="height:{props.formation.pct_h || 0}%"></div>
+              </div>
+              <span class="fdv-bar-pct">{props.formation.pct_h ?? 0}%</span>
+              <span class="fdv-bar-lbl">Homme</span>
+            </div>
+          </div>
         </div>
 
-    <h3>Profil des admis</h3>
+        <!-- Type de bac -->
+        <div class="fdv-chart-card">
+          <h4>Bac</h4>
+          <div class="fdv-bars">
+            <div class="fdv-bar-col">
+              <div class="fdv-bar-track">
+                <div class="fdv-bar-fill" style="height:{props.formation.pct_gen || 0}%"></div>
+              </div>
+              <span class="fdv-bar-pct">{props.formation.pct_gen ?? 0}%</span>
+              <span class="fdv-bar-lbl">Gen</span>
+            </div>
+            <div class="fdv-bar-col">
+              <div class="fdv-bar-track">
+                <div class="fdv-bar-fill" style="height:{props.formation.pct_tech || 0}%"></div>
+              </div>
+              <span class="fdv-bar-pct">{props.formation.pct_tech ?? 0}%</span>
+              <span class="fdv-bar-lbl">Tech</span>
+            </div>
+            <div class="fdv-bar-col">
+              <div class="fdv-bar-track">
+                <div class="fdv-bar-fill" style="height:{props.formation.pct_pro || 0}%"></div>
+              </div>
+              <span class="fdv-bar-pct">{props.formation.pct_pro ?? 0}%</span>
+              <span class="fdv-bar-lbl">Pro</span>
+            </div>
+            <div class="fdv-bar-col">
+              <div class="fdv-bar-track">
+                <div class="fdv-bar-fill" style="height:{props.formation.pct_aut || 0}%"></div>
+              </div>
+              <span class="fdv-bar-pct">{props.formation.pct_aut ?? 0}%</span>
+              <span class="fdv-bar-lbl">Aut</span>
+            </div>
+          </div>
+        </div>
 
-    <div class="charts-grid">
+        <!-- Mention au bac -->
+        <div class="fdv-chart-card">
+          <h4>Mention au Bac</h4>
+          <div class="fdv-bars">
+            <div class="fdv-bar-col">
+              <div class="fdv-bar-track">
+                <div class="fdv-bar-fill" style="height:{props.formation.pct_sansmention || 0}%"></div>
+              </div>
+              <span class="fdv-bar-pct">{props.formation.pct_sansmention ?? 0}%</span>
+              <span class="fdv-bar-lbl">P</span>
+            </div>
+            <div class="fdv-bar-col">
+              <div class="fdv-bar-track">
+                <div class="fdv-bar-fill" style="height:{props.formation.pct_ab || 0}%"></div>
+              </div>
+              <span class="fdv-bar-pct">{props.formation.pct_ab ?? 0}%</span>
+              <span class="fdv-bar-lbl">AB</span>
+            </div>
+            <div class="fdv-bar-col">
+              <div class="fdv-bar-track">
+                <div class="fdv-bar-fill" style="height:{props.formation.pct_b || 0}%"></div>
+              </div>
+              <span class="fdv-bar-pct">{props.formation.pct_b ?? 0}%</span>
+              <span class="fdv-bar-lbl">B</span>
+            </div>
+            <div class="fdv-bar-col">
+              <div class="fdv-bar-track">
+                <div class="fdv-bar-fill" style="height:{props.formation.pct_tb || 0}%"></div>
+              </div>
+              <span class="fdv-bar-pct">{props.formation.pct_tb ?? 0}%</span>
+              <span class="fdv-bar-lbl">TB</span>
+            </div>
+            <div class="fdv-bar-col">
+              <div class="fdv-bar-track">
+                <div class="fdv-bar-fill" style="height:{props.formation.pct_tbf || 0}%"></div>
+              </div>
+              <span class="fdv-bar-pct">{props.formation.pct_tbf ?? 0}%</span>
+              <span class="fdv-bar-lbl">TBF</span>
+            </div>
+          </div>
+        </div>
 
-      <div class="chart-card">
-        <h4>Sexe</h4>
-        <table class="charts-css column">
-          <tbody>
-            <tr>
-              <th>F</th>
-              <td style="--size:{props.formation.pct_f / 100}">{props.formation.pct_f}%</td>
-            </tr>
-            <tr>
-              <th>H</th>
-              <td style="--size:{props.formation.pct_h / 100}">{props.formation.pct_h}%</td>
-            </tr>
-          </tbody>
-        </table>
+        <!-- Géographie -->
+        <div class="fdv-chart-card">
+          <h4>Géographie</h4>
+          <div class="fdv-bars">
+            <div class="fdv-bar-col">
+              <div class="fdv-bar-track">
+                <div class="fdv-bar-fill" style="height:{props.formation.pct_academie || 0}%"></div>
+              </div>
+              <span class="fdv-bar-pct">{props.formation.pct_academie ?? 0}%</span>
+              <span class="fdv-bar-lbl">académie</span>
+            </div>
+            <div class="fdv-bar-col">
+              <div class="fdv-bar-track">
+                <div class="fdv-bar-fill" style="height:{props.formation.pct_region || 0}%"></div>
+              </div>
+              <span class="fdv-bar-pct">{props.formation.pct_region ?? 0}%</span>
+              <span class="fdv-bar-lbl">même région</span>
+            </div>
+            <div class="fdv-bar-col">
+              <div class="fdv-bar-track">
+                <div class="fdv-bar-fill" style="height:{props.formation.pct_hors_region || 0}%"></div>
+              </div>
+              <span class="fdv-bar-pct">{props.formation.pct_hors_region ?? 0}%</span>
+              <span class="fdv-bar-lbl">Hors région</span>
+            </div>
+          </div>
+        </div>
+
       </div>
+    </section>
 
-      <div class="chart-card">
-        <h4>Bac</h4>
-        <table class="charts-css column">
-          <tbody>
-            <tr><th>Gen</th><td style="--size:{props.formation.pct_gen/100}">{props.formation.pct_gen}%</td></tr>
-            <tr><th>Tech</th><td style="--size:{props.formation.pct_tech/100}">{props.formation.pct_tech}%</td></tr>
-            <tr><th>Pro</th><td style="--size:{props.formation.pct_pro/100}">{props.formation.pct_pro}%</td></tr>
-            <tr><th>Aut</th><td style="--size:{props.formation.pct_aut/100}">{props.formation.pct_aut}%</td></tr>
-          </tbody>
-        </table>
-      </div>
+    <!-- SÉLECTIVITÉ -->
+    <section class="fdv-section">
+      <h2>Séléctivité</h2>
 
-    </div>
-
-    <div class="chart-card">
-      <h4>Évolution sélectivité</h4>
-      <table class="charts-css column">
-        <tbody>
-          <tr each={y in props.formation.selectivite_evolution}>
-            <th>{y.annee}</th>
-            <td style="--size:{y.taux/100}">{y.taux}%</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="chart-card">
-      <h4>Mentions</h4>
-
-      <div each={y in props.formation.mentions_evolution}>
-        <span>{y.annee}</span>
-
-        <div class="bar">
-          <div class="p" style="width:{y.p}%"></div>
-          <div class="ab" style="width:{y.ab}%"></div>
-          <div class="b" style="width:{y.b}%"></div>
-          <div class="tb" style="width:{y.tb}%"></div>
+      <div if={props.formation.taux_acces != null} class="fdv-progress-block">
+        <div class="fdv-progress-label">
+          <span>Taux d'accès :</span>
+          <strong>{props.formation.taux_acces}%</strong>
+        </div>
+        <div class="fdv-progress-track">
+          <div class="fdv-progress-fill fdv-fill-yellow" style="width:{props.formation.taux_acces}%"></div>
         </div>
       </div>
-    </div>
+
+      <div if={props.formation.moyenne_bac != null} class="fdv-progress-block">
+        <div class="fdv-progress-label">
+          <span>Moyenne au bac :</span>
+          <strong>{props.formation.moyenne_bac}</strong>
+        </div>
+        <div class="fdv-progress-track">
+          <div class="fdv-progress-fill fdv-fill-teal" style="width:{(props.formation.moyenne_bac / 20) * 100}%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOUTON RETOUR -->
+    <button class="fdv-back-btn" type="button" onclick={_goBack}>← Retour à la recherche</button>
 
   </div>
 
@@ -204,7 +272,6 @@
     export default {
       _goBack(e) {
         e.preventDefault();
-
         if (this.props.onBack) {
           this.props.onBack();
         }

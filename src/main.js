@@ -1,6 +1,7 @@
 import SearchController from "./SearchController.js";
 import Utils from "./utils/Utils.js";
 import Router from "./router.js";
+import FormationController from "./FormationController.js"; 
 
 await riot.compile();
 
@@ -10,6 +11,7 @@ riot.mount("app", {
   title: "Open Data Parcoursup",
   router: Router,
   searchController: SearchController,
+  formationController : FormationController,
   getSelectivityColor: Utils.getSelectivityColor
 });
 
