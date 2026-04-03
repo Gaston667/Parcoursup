@@ -13,5 +13,16 @@ export default {
     const historyRecords = await FormationRepository.getFormationHistory(record.cod_aff_form, 2020);
 
     return Formation.depuisDonneesApi(record, historyRecords);
+  },
+
+  async getFormationDetailByCode(code) {
+    const record = await FormationRepository.getFormationByCode(code);
+
+    if (!record) {
+      return null;
+    }
+
+    const historyRecords = await FormationRepository.getFormationHistory(code, 2020);
+    return Formation.depuisDonneesApi(record, historyRecords);
   }
 };

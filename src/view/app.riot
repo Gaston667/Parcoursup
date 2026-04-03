@@ -79,11 +79,11 @@
 
       onMounted() {
         this._onPopState = () => {
-          this.update({ route: this.props.router.parseRoute() });
+          this._synchroniserRoute();
         };
 
         window.addEventListener("popstate", this._onPopState);
-        this.update({ route: this.props.router.parseRoute() });
+        this._synchroniserRoute();
       },
 
       onBeforeUnmount() {
@@ -118,7 +118,41 @@
 
       _navigate(path) {
         this.props.router.navigate(path);
-        this.update({ route: this.props.router.parseRoute() });
+        this._synchroniserRoute();
+      },
+
+      async _synchroniserRoute() {
+        const route = this.props.router.parseRoute();
+        this.update({ route });
+
+        if (route.name === "formation" && route.params.id) {
+          await this._chargerFormation(route.params.id);
+          return;
+        }
+
+        if (route.name !== "estimator") {
+          this.update({ formationLoading: false });
+        }
+      },
+
+      async _chargerFormation(codeFormation) {
+        const codeNettoye = decodeURIComponent(String(codeFormation || "")).trim();
+        if (!codeNettoye) {
+          this.update({ formationLoading: false, currentFormation: null });
+          return;
+        }
+
+        this.update({ formationLoading: true, currentFormation: null });
+
+        try {
+          const formation = await this.props.formationController.getFormationDetailByCode(codeNettoye);
+          this.update({ currentFormation: formation });
+        } catch (error) {
+          console.error("Erreur chargement fiche formation :", error);
+          this.update({ currentFormation: null });
+        } finally {
+          this.update({ formationLoading: false });
+        }
       },
 
       goToSearch(e) {
@@ -152,11 +186,7 @@
           return;
         }
 
-        this.update({formationLoading : true,currentFormation: null});
         this._navigate(`/formation/${item.cod_aff_form}`);
-
-        const formation = await this.props.formationController.getFormationDetail(item.lib_for_voe_ins);
-        this.update({currentFormation : formation,formationLoading: false});
       }
     }
   </script>

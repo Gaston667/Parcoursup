@@ -20,5 +20,13 @@ export default {
     }
 
     return await ApiService.getFormationHistory(code, startSession);
+  },
+
+  async getFormationByCode(code) {
+    if (!code) {
+      return null;
+    }
+
+    return await ApiService.getFormationByCode(code);
   }
 };
