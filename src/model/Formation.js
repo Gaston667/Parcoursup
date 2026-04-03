@@ -81,6 +81,11 @@ export default {
       pct_academie: donneeApi.pct_aca_orig,
       pct_region: donneeApi.pct_aca_orig,
       pct_hors_region: donneeApi.pct_aca_orig != null ? Math.max(0, 100 - donneeApi.pct_aca_orig) : null,
+      neo_bacheliers: donneeApi.acc_neobac ?? null,
+      pct_neo_bacheliers: donneeApi.pct_neobac ?? null,
+      admis_gen: donneeApi.acc_bg ?? null,
+      admis_tech: donneeApi.acc_bt ?? null,
+      admis_pro: donneeApi.acc_bp ?? null,
 
       taux_acces: donneeApi.taux_acces_ens ?? null,
       moyenne_bac: this.calculerMoyenneBac(donneeApi),

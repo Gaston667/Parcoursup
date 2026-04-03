@@ -67,8 +67,8 @@ EPIC concernés :
 | US   | Fichiers concernés | Statut | Membre |
 |------|--------------------|--------|--------|
 | US7  | ChartsPanel.riot | 🟩 | D |
-| US13 | Formation.js | 🟥 | D |
-| US11 | ApiService.js | 🟥 | A |
+| US13 | Formation.js | 🟩 | D |
+| US11 | ApiService.js | 🟩 | A |
 
 ### Résumé des US du sprint 3
 - **US7** : Graphiques d’évolution (sélectivité et mentions).
@@ -87,10 +87,10 @@ EPIC concernés :
 
 | US   | Fichiers concernés | Statut | Membre |
 |------|--------------------|--------|--------|
-| US8  | Store.js, CompareController.js | 🟥 | D |
-| US9  | CompareView.riot | 🟥 | D |
-| US10 | ChanceEstimatorView.riot | 🟥 | A |
-| US8  | Store.js (localStorage) | 🟥 | A |
+| US8  | Store.js, CompareController.js | 🟩 | D |
+| US9  | CompareView.riot | 🟩 | D |
+| US10 | ChanceEstimatorView.riot | 🟩 | A |
+| US8  | Store.js (localStorage) | 🟩 | A |
 
 ### Résumé des US du sprint 4
 - **US8** : Ajout et suppression de formations pour la comparaison.

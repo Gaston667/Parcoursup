@@ -1,4 +1,4 @@
-const ROUTES = ["search", "formation", "compare", "estimator"];
+const ROUTES = ["search", "formation", "compare"];
 
 function normaliser(path) {
   if (!path || path === "/") {
@@ -42,10 +42,6 @@ const Router = {
 
     if (route === "/compare") {
       return { name: "compare", params: {} };
-    }
-
-    if (route === "/estimator") {
-      return { name: "estimator", params: {} };
     }
 
     if (route.startsWith("/formation/")) {

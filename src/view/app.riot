@@ -22,18 +22,6 @@
             Comparaison
           </a>
 
-          <a href={props.router.buildPath("/estimator")}
-          class={state.route.name === "estimator" ? "app-link active" : "app-link"}
-          onclick={goToEstimator}>
-          Estimation
-          </a>
-
-          <span
-            if={state.route.name === "formation"}
-            class="app-link active app-link-static"
-          >
-            {_titreFormation()}
-          </span>
         </nav>
       </div>
     </header>
@@ -51,16 +39,15 @@
       formationId={state.route.params.id}
       formation={state.currentFormation}
       loading={state.formationLoading}
+      compareController={props.compareController}
+      onGoCompare={goToCompare}
     ></formation-details-view>
 
     <compare-view
       if={state.route.name === "compare"}
+      compareController={props.compareController}
+      onOpenFormation={_openFormation}
     ></compare-view>
-
-  <chance-estimator-view
-  if={state.route.name === "estimator"}
-  formation={state.currentFormation}
-  ></chance-estimator-view>
 
     <section if={state.route.name === "not-found"} class="route-panel">
       <h3>Page introuvable</h3>
@@ -99,21 +86,11 @@
           return "Comparaison";
         }
 
-        if (this.state.route.name === "estimator") {
-          return "Estimation";
-        }
-
         if (this.state.route.name === "not-found") {
           return "Page introuvable";
         }
 
         return "Navigation";
-      },
-
-      _titreFormation() {
-        return this.state.currentFormation && this.state.currentFormation.nom
-          ? this.state.currentFormation.nom
-          : "Fiche formation";
       },
 
       _navigate(path) {
@@ -130,7 +107,7 @@
           return;
         }
 
-        if (route.name !== "estimator") {
+        if (route.name !== "formation") {
           this.update({ formationLoading: false });
         }
       },
@@ -164,15 +141,6 @@
         this._navigate("/search");
       },
 
-      goToEstimator(e) {
-        if (e) {
-          e.preventDefault();
-        }
-
-        this._navigate("/estimator");
-      },
-
-
       goToCompare(e) {
         if (e) {
           e.preventDefault();
@@ -182,11 +150,12 @@
       },
 
       async _openFormation(item) {
-        if (!item || !item.cod_aff_form) {
+        const code = item && (item.cod_aff_form || item.id);
+        if (!code) {
           return;
         }
 
-        this._navigate(`/formation/${item.cod_aff_form}`);
+        this._navigate(`/formation/${code}`);
       }
     }
   </script>

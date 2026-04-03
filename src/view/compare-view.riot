@@ -1,6 +1,227 @@
 <compare-view>
-  <section class="route-panel">
-    <h3>Comparaison</h3>
-    <p>La page de comparaison sera branchée ici.</p>
+  <section class="route-panel compare-wrap">
+    <header class="compare-head">
+      <h3>Open Data Parcoursup</h3>
+    </header>
+
+    <section class="compare-controls">
+      <label class="compare-control">
+        <span>Note</span>
+        <input type="number" min="0" max="20" step="0.5" value={state.note} oninput={_setNote} />
+      </label>
+
+      <div class="compare-control compare-series">
+        <span>Serie</span>
+        <label><input type="radio" name="serie" value="gen" checked={state.serie === "gen"} onchange={_setSerie} /> Gen</label>
+        <label><input type="radio" name="serie" value="tech" checked={state.serie === "tech"} onchange={_setSerie} /> Techno</label>
+        <label><input type="radio" name="serie" value="pro" checked={state.serie === "pro"} onchange={_setSerie} /> Pro</label>
+      </div>
+
+      <label class="compare-control">
+        <span>Tri</span>
+        <select onchange={_setTri} value={state.tri}>
+          <option value="taux">Taux d'acces</option>
+          <option value="moyenne">Moyenne au bac</option>
+          <option value="capacite">Capacite</option>
+        </select>
+      </label>
+
+      <p class="compare-count">{state.formations.length} formations selectionnees</p>
+    </section>
+
+    <p if={!state.formations.length} class="compare-empty">
+      Aucune formation dans la comparaison.
+    </p>
+
+    <section if={state.formations.length}>
+      <article class="compare-group" each={groupe in _groupes()}>
+        <h4 class="compare-group-title">{groupe.type}</h4>
+
+        <section class="compare-subgroup" each={bloc in groupe.blocs}>
+          <h5>{bloc.sousType} <span class="compare-badge">{bloc.items.length}</span></h5>
+
+          <div class="compare-grid">
+            <article class={_classeCarte(formation)} each={formation in bloc.items}>
+              <button class="compare-remove" type="button" value={formation.id} onclick={_remove}>x</button>
+
+              <button class="compare-name" type="button" value={formation.id} onclick={_openFormation}>
+                {formation.etablissement} - {formation.nom}
+              </button>
+
+              <ul>
+                <li>Capacite : {formation.capacite || "-"}</li>
+                <li>Taux d'acces : {formation.taux_acces || 0}%</li>
+                <li>Moyenne au bac : {formation.moyenne_bac || "-"}</li>
+                <li>Integres : {_totalAcceptes(formation)}</li>
+                <li>Total : {_totalVoeux(formation)}</li>
+                <li>Neo bacheliers : {_nombreEtPourcentage(formation.neo_bacheliers, formation.pct_neo_bacheliers)}</li>
+                <li>Generaux : {_nombreEtPourcentage(formation.admis_gen, formation.pct_gen)}</li>
+                <li>Technologiques : {_nombreEtPourcentage(formation.admis_tech, formation.pct_tech)}</li>
+                <li>Professionnels : {_nombreEtPourcentage(formation.admis_pro, formation.pct_pro)}</li>
+              </ul>
+
+              <p class="compare-estimation">
+                Chance estimee : <strong>{_estimer(formation)}%</strong>
+              </p>
+            </article>
+          </div>
+        </section>
+      </article>
+    </section>
   </section>
+
+  <script>
+    export default {
+      state: {
+        formations: [],
+        note: 17,
+        serie: "tech",
+        tri: "taux"
+      },
+
+      onMounted() {
+        this._chargerFormations();
+      },
+
+      _chargerFormations() {
+        const controller = this.props.compareController;
+        if (!controller) {
+          this.update({ formations: [] });
+          return;
+        }
+
+        this.update({ formations: controller.getFormations() });
+      },
+
+      _setNote(e) {
+        this.update({ note: parseFloat(e.target.value) || 0 });
+      },
+
+      _setSerie(e) {
+        this.update({ serie: e.target.value });
+      },
+
+      _setTri(e) {
+        this.update({ tri: e.target.value });
+      },
+
+      _remove(e) {
+        const id = e.target.value;
+        const controller = this.props.compareController;
+        if (!id || !controller) {
+          return;
+        }
+
+        const formations = controller.removeFormation(id);
+        this.update({ formations });
+      },
+
+      _openFormation(e) {
+        const id = e.target.value;
+        if (!id || !this.props.onOpenFormation) {
+          return;
+        }
+
+        const formation = this.state.formations.find(item => item.id === id);
+        if (!formation) {
+          return;
+        }
+
+        this.props.onOpenFormation(formation);
+      },
+
+      _totalVoeux(formation) {
+        return formation && formation.total ? formation.total.voeux || "-" : "-";
+      },
+
+      _totalAcceptes(formation) {
+        return formation && formation.total ? formation.total.acceptes || "-" : "-";
+      },
+
+      _nombreEtPourcentage(nombre, pourcentage) {
+        const n = Math.round(Number(nombre) || 0);
+        const p = Math.round(Number(pourcentage) || 0);
+
+        if (!n && !p) {
+          return "-";
+        }
+
+        return `${n} (${p}%)`;
+      },
+
+      _estimer(formation) {
+        const taux = formation.taux_acces || 0;
+        const note = this.state.note || 0;
+
+        let bonusSerie = 0;
+        if (this.state.serie === "gen") bonusSerie = formation.pct_gen || 0;
+        if (this.state.serie === "tech") bonusSerie = formation.pct_tech || 0;
+        if (this.state.serie === "pro") bonusSerie = formation.pct_pro || 0;
+
+        const scoreNote = Math.min(100, Math.max(0, note * 5));
+        const estimation = Math.round((taux * 0.5) + (bonusSerie * 0.3) + (scoreNote * 0.2));
+        return Math.max(1, Math.min(99, estimation));
+      },
+
+      _classeCarte(formation) {
+        const estimation = this._estimer(formation);
+        if (estimation < 35) return "compare-card compare-card-low";
+        if (estimation < 70) return "compare-card compare-card-mid";
+        return "compare-card compare-card-high";
+      },
+
+      _trier(formations) {
+        const tri = this.state.tri;
+        const copie = formations.slice();
+
+        copie.sort((a, b) => {
+          if (tri === "moyenne") return (b.moyenne_bac || 0) - (a.moyenne_bac || 0);
+          if (tri === "capacite") return (b.capacite || 0) - (a.capacite || 0);
+          return (b.taux_acces || 0) - (a.taux_acces || 0);
+        });
+
+        return copie;
+      },
+
+      _type(formation) {
+        const nom = formation && formation.nom ? formation.nom : "";
+        const morceaux = nom.split(" - ").filter(Boolean);
+        return morceaux[0] || "Autres";
+      },
+
+      _sousType(formation) {
+        const nom = formation && formation.nom ? formation.nom : "";
+        const morceaux = nom.split(" - ").filter(Boolean);
+        return morceaux[1] || "General";
+      },
+
+      _groupes() {
+        const groupes = {};
+        const liste = this._trier(this.state.formations);
+
+        liste.forEach(formation => {
+          const type = this._type(formation);
+          const sousType = this._sousType(formation);
+
+          if (!groupes[type]) {
+            groupes[type] = {};
+          }
+
+          if (!groupes[type][sousType]) {
+            groupes[type][sousType] = [];
+          }
+
+          groupes[type][sousType].push(formation);
+        });
+
+        return Object.keys(groupes).map(type => ({
+          type,
+          blocs: Object.keys(groupes[type]).map(sousType => ({
+            sousType,
+            items: groupes[type][sousType]
+          }))
+        }));
+      }
+    }
+  </script>
 </compare-view>

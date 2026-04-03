@@ -23,8 +23,8 @@
         </ul>
       </div>
 
-      <button class="fdv-add-btn" onclick={_addToEstimator}>
-          Ajouter à l’estimateur
+      <button class="fdv-add-btn" onclick={_addToCompare}>
+          Ajouter a la comparaison
         </button>
 
       <div if={props.formation.remplissage && props.formation.remplissage.length} class="fdv-remplissage">
@@ -260,18 +260,16 @@
    <script>
     export default {
 
-      _addToEstimator() {
-        const f = this.props.formation;
-        if (!f) return;
+      _addToCompare() {
+        if (!this.props.formation || !this.props.compareController) {
+          return;
+        }
 
-      const existing =  JSON.parse(localStorage.getItem("estimator_formations") || "[]");
+        this.props.compareController.addFormation(this.props.formation);
 
-        const already = existing.some(x => x.id === f.id);
-        if (already) return;
-
-        existing.push(f);
-
-      localStorage.setItem("estimator_formations",JSON.stringify(existing));
+        if (this.props.onGoCompare) {
+          this.props.onGoCompare();
+        }
       }
     }
   </script>
