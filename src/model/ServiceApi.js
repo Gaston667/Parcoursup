@@ -53,7 +53,7 @@ export default {
           return null;
         }
 
-        // Plusieurs lignes possibles pour une annee : on garde la plus representative
+        // Pour une même formation et une même année, il peut y avoir plusieurs lignes selon des regroupements statistiques donc je fais le choix de ne garder que la ligne avec le plus de voeux (voe_tot) pour éviter les doublons
         return resultats.sort((a, b) => (b.voe_tot || 0) - (a.voe_tot || 0))[0];
       })
     );
