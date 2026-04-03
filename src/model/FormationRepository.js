@@ -12,5 +12,13 @@ export default {
     }
 
     return await ApiService.searchFormations(cleanedQuery, offset, limit);
+  },
+
+  async getFormationHistory(code, startSession = 2020) {
+    if (!code) {
+      return [];
+    }
+
+    return await ApiService.getFormationHistory(code, startSession);
   }
 };

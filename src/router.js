@@ -1,67 +1,63 @@
-const KNOWN_ROUTES = ["search", "formation", "compare","estimator"];
+const ROUTES = ["search", "formation", "compare", "estimator"];
+
+function normaliser(path) {
+  if (!path || path === "/") {
+    return "/";
+  }
+
+  const valeur = path.startsWith("/") ? path : `/${path}`;
+  return valeur.length > 1 ? valeur.replace(/\/+$/, "") : valeur;
+}
 
 const Router = {
   basePath: "",
 
-  normalizePath(path) {
-    if (!path || path === "/") {
+  _extraireRoute(pathname) {
+    const path = normaliser(pathname);
+    const segments = path.split("/").filter(Boolean);
+    const indexRoute = segments.findIndex(segment => ROUTES.includes(segment));
+
+    if (indexRoute === -1) {
+      this.basePath = path === "/" ? "" : path;
       return "/";
     }
 
-    const normalized = path.startsWith("/") ? path : `/${path}`;
-    return normalized.length > 1 ? normalized.replace(/\/+$/, "") : normalized;
-  },
+    this.basePath = segments.slice(0, indexRoute).length
+      ? `/${segments.slice(0, indexRoute).join("/")}`
+      : "";
 
-  extractRoutePath(pathname) {
-    const normalizedPath = this.normalizePath(pathname);
-    const segments = normalizedPath.split("/").filter(Boolean);
-    const routeIndex = segments.findIndex(segment => KNOWN_ROUTES.includes(segment));
-
-    if (routeIndex === -1) {
-      this.basePath = normalizedPath === "/" ? "" : normalizedPath;
-      return "/";
-    }
-
-    const baseSegments = segments.slice(0, routeIndex);
-    this.basePath = baseSegments.length ? `/${baseSegments.join("/")}` : "";
-    return `/${segments.slice(routeIndex).join("/")}`;
+    return `/${segments.slice(indexRoute).join("/")}`;
   },
 
   init() {
-    this.extractRoutePath(window.location.pathname);
+    this._extraireRoute(window.location.pathname);
   },
 
   parseRoute() {
-    const routePath = this.extractRoutePath(window.location.pathname);
+    const route = this._extraireRoute(window.location.pathname);
 
-    if (routePath === "/" || routePath === "/search") {
+    if (route === "/" || route === "/search") {
       return { name: "search", params: {} };
     }
 
-    if (routePath === "/compare") {
+    if (route === "/compare") {
       return { name: "compare", params: {} };
     }
 
-    if (routePath === "/estimator") {
-    return { name: "estimator", params: {} };
-}
+    if (route === "/estimator") {
+      return { name: "estimator", params: {} };
+    }
 
-    if (routePath.startsWith("/formation/")) {
-      const id = routePath.split("/")[2];
-      return { name: "formation", params: { id } };
+    if (route.startsWith("/formation/")) {
+      return { name: "formation", params: { id: route.split("/")[2] } };
     }
 
     return { name: "not-found", params: {} };
   },
 
   buildPath(routePath) {
-    const normalizedRoute = this.normalizePath(routePath);
-
-    if (normalizedRoute === "/") {
-      return this.basePath || "/";
-    }
-
-    return `${this.basePath}${normalizedRoute}`;
+    const route = normaliser(routePath);
+    return route === "/" ? this.basePath || "/" : `${this.basePath}${route}`;
   },
 
   navigate(routePath) {

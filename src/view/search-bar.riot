@@ -115,25 +115,25 @@
 
       async _research(e) {
         e.preventDefault();
-        const query = this.props.searchController.normalizeQuery(this.$("input").value);
+        const query = this.props.searchController.normaliserRequete(this.$("input").value);
 
         if (!query) {
-          this.update(this.props.searchController.getInitialState());
+          this.update(this.props.searchController.etatInitial());
           return;
         }
 
-        this.update(this.props.searchController.getLoadingState(query));
-        const nextState = await this.props.searchController.loadPage(query, 1);
+        this.update({ loading: true, message: query, errorMessage: "" });
+        const nextState = await this.props.searchController.chercherPage(query, 1);
         this.update(nextState);
       },
 
       async _goToPage(page) {
-        if (!this.props.searchController.canGoToPage(this.state, page)) {
+        if (!this.props.searchController.peutAllerPage(this.state, page)) {
           return;
         }
 
         this.update({ loading: true });
-        const nextState = await this.props.searchController.loadPage(this.state.message, page);
+        const nextState = await this.props.searchController.chercherPage(this.state.message, page);
         this.update(nextState);
         window.scrollTo({ top: 0, behavior: "smooth" });
       }

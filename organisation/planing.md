@@ -66,7 +66,7 @@ EPIC concernés :
 
 | US   | Fichiers concernés | Statut | Membre |
 |------|--------------------|--------|--------|
-| US7  | ChartsPanel.riot | 🟥 | D |
+| US7  | ChartsPanel.riot | 🟩 | D |
 | US13 | Formation.js | 🟥 | D |
 | US11 | ApiService.js | 🟥 | A |
 

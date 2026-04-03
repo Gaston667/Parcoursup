@@ -251,25 +251,28 @@
       </div>
     </section>
 
+    <charts-panel
+      if={props.formation.history && props.formation.history.length}
+      history={props.formation.history}
+    ></charts-panel>
   </div>
 
    <script>
     export default {
 
       _addToEstimator() {
-      const f = this.props.formation;
-      if (!f) return;
+        const f = this.props.formation;
+        if (!f) return;
 
-  const existing =  JSON.parse(localStorage.getItem("estimator_formations") || "[]");
+      const existing =  JSON.parse(localStorage.getItem("estimator_formations") || "[]");
 
-    const already = existing.some(x => x.id === f.id);
-    if (already) return;
+        const already = existing.some(x => x.id === f.id);
+        if (already) return;
 
-    existing.push(f);
+        existing.push(f);
 
-  localStorage.setItem("estimator_formations",JSON.stringify(existing));
-
-}
+      localStorage.setItem("estimator_formations",JSON.stringify(existing));
+      }
     }
   </script>
 
