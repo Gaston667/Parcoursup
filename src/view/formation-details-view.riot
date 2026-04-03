@@ -1,20 +1,15 @@
 <formation-details-view>
 
-  <!-- Chargement -->
   <div if={props.loading} class="fdv-loading">
-    <p>Chargement de la formation…</p>
+    <p>Chargement de la formation...</p>
   </div>
 
-  <!-- Introuvable -->
   <section if={!props.formation && !props.loading} class="fdv-notfound">
     <p>Formation introuvable.</p>
-    <button type="button" onclick={_goBack}>← Retour à la recherche</button>
   </section>
 
-  <!-- Contenu principal -->
   <div if={props.formation} class="fdv-wrap">
 
-    <!-- EN-TÊTE -->
     <div class="fdv-header">
       <div class="fdv-header-left">
         <p class="fdv-breadcrumb">Formation</p>
@@ -28,7 +23,6 @@
         </ul>
       </div>
 
-      <!-- Vitesse de remplissage -->
       <div if={props.formation.remplissage && props.formation.remplissage.length} class="fdv-remplissage">
         <h4>Vitesse de remplissage</h4>
         <ul class="fdv-timeline">
@@ -43,14 +37,13 @@
       </div>
     </div>
 
-    <!-- PHASE PRINCIPALE -->
     <section class="fdv-section">
       <h2>Phase principale d'admission</h2>
       <div class="fdv-table-wrap">
         <table class="fdv-table">
           <thead>
             <tr>
-              <th>Bac</th><th>Vœux</th><th>Classés</th><th>Propositions</th><th>Acceptés</th>
+              <th>Bac</th><th>Voeux</th><th>Classés</th><th>Propositions</th><th>Acceptés</th>
             </tr>
           </thead>
           <tbody>
@@ -73,14 +66,13 @@
       </div>
     </section>
 
-    <!-- PHASE COMPLÉMENTAIRE -->
     <section class="fdv-section">
       <h2>Phase complémentaire d'admission</h2>
       <div class="fdv-table-wrap">
         <table class="fdv-table">
           <thead>
             <tr>
-              <th>Bac</th><th>Vœux</th><th>Classés</th><th>Propositions</th><th>Acceptés</th>
+              <th>Bac</th><th>Voeux</th><th>Classés</th><th>Propositions</th><th>Acceptés</th>
             </tr>
           </thead>
           <tbody>
@@ -103,13 +95,10 @@
       </div>
     </section>
 
-    <!-- PROFIL DES ADMIS -->
     <section class="fdv-section">
       <h2>Profil des admis</h2>
 
       <div class="fdv-charts-grid">
-
-        <!-- Sexe -->
         <div class="fdv-chart-card">
           <h4>Sexe</h4>
           <div class="fdv-bars">
@@ -130,7 +119,6 @@
           </div>
         </div>
 
-        <!-- Type de bac -->
         <div class="fdv-chart-card">
           <h4>Bac</h4>
           <div class="fdv-bars">
@@ -165,7 +153,6 @@
           </div>
         </div>
 
-        <!-- Mention au bac -->
         <div class="fdv-chart-card">
           <h4>Mention au Bac</h4>
           <div class="fdv-bars">
@@ -207,7 +194,6 @@
           </div>
         </div>
 
-        <!-- Géographie -->
         <div class="fdv-chart-card">
           <h4>Géographie</h4>
           <div class="fdv-bars">
@@ -216,14 +202,14 @@
                 <div class="fdv-bar-fill" style="height:{props.formation.pct_academie || 0}%"></div>
               </div>
               <span class="fdv-bar-pct">{props.formation.pct_academie ?? 0}%</span>
-              <span class="fdv-bar-lbl">académie</span>
+              <span class="fdv-bar-lbl">Même académie</span>
             </div>
             <div class="fdv-bar-col">
               <div class="fdv-bar-track">
                 <div class="fdv-bar-fill" style="height:{props.formation.pct_region || 0}%"></div>
               </div>
               <span class="fdv-bar-pct">{props.formation.pct_region ?? 0}%</span>
-              <span class="fdv-bar-lbl">même région</span>
+              <span class="fdv-bar-lbl">Même région</span>
             </div>
             <div class="fdv-bar-col">
               <div class="fdv-bar-track">
@@ -234,13 +220,11 @@
             </div>
           </div>
         </div>
-
       </div>
     </section>
 
-    <!-- SÉLECTIVITÉ -->
     <section class="fdv-section">
-      <h2>Séléctivité</h2>
+      <h2>Sélectivité</h2>
 
       <div if={props.formation.taux_acces != null} class="fdv-progress-block">
         <div class="fdv-progress-label">
@@ -263,19 +247,5 @@
       </div>
     </section>
 
-    <!-- BOUTON RETOUR -->
-    <button class="fdv-back-btn" type="button" onclick={_goBack}>Retour à la recherche</button>
-
   </div>
-
-  <script>
-    export default {
-      _goBack(e) {
-        e.preventDefault();
-        if (this.props.onBack) {
-          this.props.onBack();
-        }
-      }
-    }
-  </script>
 </formation-details-view>

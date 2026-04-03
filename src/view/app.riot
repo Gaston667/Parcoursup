@@ -1,21 +1,46 @@
 <app>
   <div class="app-shell">
-    <nav class="app-nav">
-      <a
-        href={props.router.buildPath("/search")}
-        class={state.route.name === "search" ? "app-link active" : "app-link"}
-        onclick={goToSearch}
-      >
-        Recherche
-      </a>
-      <a
-        href={props.router.buildPath("/compare")}
-        class={state.route.name === "compare" ? "app-link active" : "app-link"}
-        onclick={goToCompare}
-      >
-        Comparaison
-      </a>
-    </nav>
+    <header class="app-topbar">
+      <div class="app-topbar-copy">
+        <p class="eyebrow">Navigation</p>
+        <h2 class="app-topbar-title">{_getRouteTitle()}</h2>
+        <p class="app-topbar-subtitle">{_getRouteSubtitle()}</p>
+      </div>
+
+      <div class="app-topbar-actions">
+        <button
+          if={state.route.name !== "search"}
+          type="button"
+          class="app-back-button"
+          onclick={goToSearch}
+        >
+          Retour a la recherche
+        </button>
+
+        <nav class="app-nav">
+          <a
+            href={props.router.buildPath("/search")}
+            class={state.route.name === "search" ? "app-link active" : "app-link"}
+            onclick={goToSearch}
+          >
+            Recherche
+          </a>
+          <a
+            href={props.router.buildPath("/compare")}
+            class={state.route.name === "compare" ? "app-link active" : "app-link"}
+            onclick={goToCompare}
+          >
+            Comparaison
+          </a>
+          <span
+            if={state.route.name === "formation"}
+            class="app-link active app-link-static"
+          >
+            {state.currentFormation?.nom || "Fiche formation"}
+          </span>
+        </nav>
+      </div>
+    </header>
 
     <search-bar
       if={state.route.name === "search"}
@@ -66,6 +91,38 @@
         window.removeEventListener("popstate", this._onPopState);
       },
 
+      _getRouteTitle() {
+        if (this.state.route.name === "formation") {
+          return this.state.currentFormation?.nom || "Fiche formation";
+        }
+
+        if (this.state.route.name === "compare") {
+          return "Comparer des formations";
+        }
+
+        if (this.state.route.name === "not-found") {
+          return "Page introuvable";
+        }
+
+        return "Explorer les formations";
+      },
+
+      _getRouteSubtitle() {
+        if (this.state.route.name === "formation") {
+          return "Consultez les indicateurs de la formation selectionnee.";
+        }
+
+        if (this.state.route.name === "compare") {
+          return "Accedez a votre espace de comparaison.";
+        }
+
+        if (this.state.route.name === "not-found") {
+          return "Cette route n'existe pas dans l'application.";
+        }
+
+        return "Recherchez, visualisez sur la carte et ouvrez les fiches detaillees.";
+      },
+
       _navigate(path) {
         this.props.router.navigate(path);
         this.update({ route: this.props.router.parseRoute() });
@@ -76,6 +133,7 @@
           e.preventDefault();
         }
 
+        this.update({ currentFormation: null, formationLoading: false });
         this._navigate("/search");
       },
 

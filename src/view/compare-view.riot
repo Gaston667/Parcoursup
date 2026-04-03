@@ -2,18 +2,5 @@
   <section class="route-panel">
     <h3>Comparaison</h3>
     <p>La page de comparaison sera branchée ici.</p>
-    <button type="button" onclick={_goBack}>Retour a la recherche</button>
   </section>
-
-  <script>
-    export default {
-      _goBack(e) {
-        e.preventDefault();
-
-        if (this.props.onBack) {
-          this.props.onBack();
-        }
-      }
-    }
-  </script>
 </compare-view>
