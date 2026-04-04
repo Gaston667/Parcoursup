@@ -2,6 +2,11 @@ import DepotFormation from "./model/DepotFormation.js";
 import ModeleFormation from "./model/ModeleFormation.js";
 
 export default {
+  /**
+   * Charge la premiere formation correspondant a un texte de recherche.
+   * @param {string} texte
+   * @returns {Promise<Object|null>}
+   */
   async chercherDetail(texte) {
     const data = await DepotFormation.chercherFormations(texte, 0, 1);
 
@@ -14,6 +19,11 @@ export default {
     return ModeleFormation.depuisDonneesApi(record, historyRecords);
   },
 
+  /**
+   * Charge une formation via son code Parcoursup.
+   * @param {string|number} code
+   * @returns {Promise<Object|null>}
+   */
   async chercherDetailParCode(code) {
     const record = await DepotFormation.chercherParCode(code);
 

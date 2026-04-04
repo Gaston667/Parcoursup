@@ -102,6 +102,10 @@
         loading: false
       },
 
+      /**
+       * Place un mot-cle suggere dans le champ de recherche.
+       * @param {string} motCle
+       */
       _mettreSuggestion(motCle) {
         const input = this.$("input");
 
@@ -113,6 +117,12 @@
         input.focus();
       },
 
+      /**
+       * Lance une recherche a partir du texte saisi.
+       * Reinitialise l'etat si la requete est vide.
+       * @param {Event} e
+       * @returns {Promise<void>}
+       */
       async _rechercher(e) {
         e.preventDefault();
         const query = this.props.searchController.nettoyerTexte(this.$("input").value);
@@ -127,6 +137,11 @@
         this.update(nextState);
       },
 
+      /**
+       * Change la page de resultats.
+       * @param {number} page
+       * @returns {Promise<void>}
+       */
       async _changerPage(page) {
         if (!this.props.searchController.peutChangerPage(this.state, page)) {
           return;

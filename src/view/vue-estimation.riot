@@ -122,20 +122,36 @@
         ]
       },
 
+      /**
+       * Met a jour la serie choisie et reinitialise le resultat.
+       * @param {string} serie
+       */
       _setSerie(serie) {
         this.update({ serie, result: null });
       },
 
+      /**
+       * Met a jour la moyenne de terminale et reinitialise le resultat.
+       * @param {Event} e
+       */
       _setMoyenne(e) {
         this.update({ moyenne: parseFloat(e.target.value), result: null });
       },
 
+      /**
+       * Calcule l'arc visible du gauge SVG a partir du pourcentage.
+       * @param {number} pct
+       * @returns {string}
+       */
       _gaugeArc(pct) {
         const total = 251.2;
         const half = total / 2;
         return `${(pct / 100) * half} ${total}`;
       },
 
+      /**
+       * Calcule et enregistre l'estimation de chance pour la formation courante.
+       */
       _compute() {
         const formation = this.props.formation;
         if (!formation) {

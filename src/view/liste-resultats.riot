@@ -45,6 +45,10 @@
 
   <script>
     export default {
+      /**
+       * Ouvre la fiche interne si disponible, sinon le lien Parcoursup externe.
+       * @param {Object} item
+       */
       _ouvrir(item) {
         if (this.props.onOpenFormation && item.cod_aff_form) {
           this.props.onOpenFormation(item);

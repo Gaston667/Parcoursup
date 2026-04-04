@@ -1,4 +1,10 @@
 export default class Utilitaires {
+  /**
+   * Retourne une couleur selon le taux de selectivite.
+   * Rouge: faible acces, jaune: moyen, vert: eleve.
+   * @param {number} percentage
+   * @returns {string}
+   */
   static couleurSelectivite(percentage = 0) {
     const value = Number(percentage) || 0;
 

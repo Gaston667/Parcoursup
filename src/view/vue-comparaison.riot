@@ -80,10 +80,16 @@
         tri: "chance"
       },
 
+      /**
+       * Charge les formations de comparaison au montage du composant.
+       */
       onMounted() {
         this._charger();
       },
 
+      /**
+       * Lit les formations stockees via le controleur de comparaison.
+       */
       _charger() {
         const controller = this.props.compareController;
         if (!controller) {
@@ -94,6 +100,10 @@
         this.update({ formations: controller.lireFormations() });
       },
 
+      /**
+       * Met a jour les filtres de tri/serie/note.
+       * @param {Event} e
+       */
       _changerFiltre(e) {
         const champ = e.target.name;
         if (champ === "note") {
@@ -104,6 +114,10 @@
         this.update({ [champ]: e.target.value });
       },
 
+      /**
+       * Supprime une formation de la comparaison.
+       * @param {Event} e
+       */
       _supprimer(e) {
         const id = e.target.value;
         const controller = this.props.compareController;
@@ -115,6 +129,10 @@
         this.update({ formations });
       },
 
+      /**
+       * Ouvre la fiche formation associee a une carte.
+       * @param {Event} e
+       */
       _ouvrirFormation(e) {
         const id = e.target.value;
         if (!id || !this.props.onOpenFormation) {
@@ -129,6 +147,12 @@
         this.props.onOpenFormation(formation);
       },
 
+      /**
+       * Formate une valeur nombre + pourcentage pour l'affichage.
+       * @param {number|null|undefined} nombre
+       * @param {number|null|undefined} pourcentage
+       * @returns {string}
+       */
       _texteNombrePourcentage(nombre, pourcentage) {
         const n = Math.round(Number(nombre) || 0);
         const p = Math.round(Number(pourcentage) || 0);
@@ -140,6 +164,11 @@
         return `${n} (${p}%)`;
       },
 
+      /**
+       * Estime la chance d'integration de l'utilisateur pour une formation.
+       * @param {Object} formation
+       * @returns {number}
+       */
       _calculChance(formation) {
         const taux = formation.taux_acces || 0;
         const note = this.state.note || 0;
@@ -154,6 +183,11 @@
         return Math.max(1, Math.min(99, estimation));
       },
 
+      /**
+       * Retourne la classe CSS de couleur selon le score estime.
+       * @param {Object} formation
+       * @returns {string}
+       */
       _classeChance(formation) {
         const estimation = this._calculChance(formation);
         if (estimation < 35) return "compare-card compare-card-low";
@@ -161,6 +195,11 @@
         return "compare-card compare-card-high";
       },
 
+      /**
+       * Trie les formations selon le critere choisi par l'utilisateur.
+       * @param {Array} formations
+       * @returns {Array}
+       */
       _trierFormations(formations) {
         const tri = this.state.tri;
         const copie = formations.slice();
@@ -175,6 +214,10 @@
         return copie;
       },
 
+      /**
+       * Regroupe les formations par type puis sous-type de nom.
+       * @returns {Array<{type: string, blocs: Array<{sousType: string, items: Array}>}>}
+       */
       _groupesFormations() {
         const groupes = {};
         const liste = this._trierFormations(this.state.formations);

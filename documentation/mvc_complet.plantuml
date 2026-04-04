@@ -1,0 +1,118 @@
+@startuml
+title Architecture MVC simplifiee - Projet Parcoursup
+
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+package "Bootstrap" #F5F5F5 {
+  class "main.js" as Main {
+    +riot.mount("app", props)
+  }
+  class "router.js\nRouter" as Router {
+    +demarrer()
+    +lireRoute()
+    +aller(routePath)
+  }
+  class "utils/Utilitaires.js" as Utilitaires {
+    +couleurSelectivite(percentage)
+  }
+}
+
+package "Controllers" #Orange {
+  class "ControleurRecherche" as CtrlRecherche {
+    +rechercher(texte, page)
+    +peutChangerPage(etat, page)
+  }
+  class "ControleurFormation" as CtrlFormation {
+    +chercherDetailParCode(code)
+  }
+  class "ControleurComparaison" as CtrlComparaison {
+    +lireFormations()
+    +ajouterFormation(formation)
+    +supprimerFormation(idFormation)
+  }
+}
+
+package "Models" #LightBlue {
+  class "ServiceApi" as ServiceApi {
+    +chercherFormations(query, offset, limit)
+    +chercherHistorique(code, startSession)
+    +chercherParCode(code)
+  }
+  class "DepotFormation" as DepotFormation {
+    +chercherFormations(query, offset, limit)
+    +chercherHistorique(code, startSession)
+    +chercherParCode(code)
+  }
+  class "ModeleFormation" as ModeleFormation {
+    +depuisDonneesApi(donneeApi, donneesHistoriques)
+  }
+}
+
+package "Views Riot" #LightGreen {
+  class "app.riot" as VueApp {
+    +_majRoute()
+    +_chargerFiche(codeFormation)
+    +_ouvrirFormation(item)
+  }
+  class "barre-recherche.riot" as VueRecherche {
+    +_rechercher(e)
+    +_changerPage(page)
+  }
+  class "liste-resultats.riot" as VueResultats {
+    +_ouvrir(item)
+  }
+  class "composant-carte.riot" as VueCarte {
+    +_initialiserCarte()
+    +_afficherMarqueurs()
+  }
+  class "vue-detail-formation.riot" as VueDetail {
+    +_ajouterComparaison()
+  }
+  class "panneau-graphiques.riot" as VueGraphiques {
+    +_tailleColonne(value)
+  }
+  class "vue-comparaison.riot" as VueComparaison {
+    +_calculChance(formation)
+    +_trierFormations(formations)
+    +_supprimer(e)
+  }
+}
+
+package "Externes" #FFF8DC {
+  class "API OpenData" as ApiOpenData
+  class "Leaflet / OpenStreetMap" as Leaflet
+  class "Charts.css" as ChartsCss
+  class "localStorage" as LocalStorage
+}
+
+' Flux principal
+Main --> Router
+Main --> Utilitaires
+Main --> VueApp
+
+VueApp --> Router
+VueApp --> VueRecherche
+VueApp --> VueDetail
+VueApp --> VueComparaison
+VueApp --> CtrlFormation
+
+VueRecherche --> CtrlRecherche
+VueRecherche --> VueResultats
+VueRecherche --> VueCarte
+VueResultats --> Utilitaires
+VueDetail --> CtrlComparaison
+VueDetail --> VueGraphiques
+VueComparaison --> CtrlComparaison
+
+CtrlRecherche --> DepotFormation
+CtrlFormation --> DepotFormation
+CtrlFormation --> ModeleFormation
+CtrlComparaison --> LocalStorage
+
+DepotFormation --> ServiceApi
+ServiceApi --> ApiOpenData
+VueCarte --> Leaflet
+VueGraphiques --> ChartsCss
+
+@enduml

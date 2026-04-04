@@ -72,6 +72,9 @@
         formationLoading : false
       },
 
+      /**
+       * Initialise l'ecoute des changements d'URL du navigateur.
+       */
       onMounted() {
         this._onPopState = () => {
           this._majRoute();
@@ -81,10 +84,17 @@
         this._majRoute();
       },
 
+      /**
+       * Nettoie l'ecouteur d'URL avant destruction du composant.
+       */
       onBeforeUnmount() {
         window.removeEventListener("popstate", this._onPopState);
       },
 
+      /**
+       * Retourne le titre a afficher dans la barre haute selon la route courante.
+       * @returns {string}
+       */
       _titrePage() {
         if (this.state.route.name === "formation") {
           return "Fiche formation";
@@ -101,6 +111,11 @@
         return "Navigation";
       },
 
+      /**
+       * Retourne l'identifiant de la fiche active.
+       * Priorite: id de la route, sinon id de la formation chargee.
+       * @returns {string}
+       */
       _idFiche() {
         if (this.state.route.name === "formation" && this.state.route.params.id) {
           return this.state.route.params.id;
@@ -113,14 +128,26 @@
         return "";
       },
 
+      /**
+       * Indique si un lien "Fiche formation" peut etre affiche.
+       * @returns {boolean}
+       */
       _aFiche() {
         return !!this._idFiche();
       },
 
+      /**
+       * Construit le chemin de la fiche a partir de l'id courant.
+       * @returns {string}
+       */
       _cheminFiche() {
         return `/formation/${this._idFiche()}`;
       },
 
+      /**
+       * Lit la route courante et declenche le chargement de fiche si necessaire.
+       * @returns {Promise<void>}
+       */
       async _majRoute() {
         const route = this.props.router.lireRoute();
         this.update({ route });
@@ -135,6 +162,11 @@
         }
       },
 
+      /**
+       * Charge le detail d'une formation via son code.
+       * @param {string|number} codeFormation
+       * @returns {Promise<void>}
+       */
       async _chargerFiche(codeFormation) {
         const codeNettoye = decodeURIComponent(String(codeFormation || "")).trim();
         if (!codeNettoye) {
@@ -155,6 +187,10 @@
         }
       },
 
+      /**
+       * Navigue vers la page de recherche.
+       * @param {Event} [e]
+       */
       allerRecherche(e) {
         if (e) {
           e.preventDefault();
@@ -165,6 +201,10 @@
         this._majRoute();
       },
 
+      /**
+       * Navigue vers la page de comparaison.
+       * @param {Event} [e]
+       */
       allerComparaison(e) {
         if (e) {
           e.preventDefault();
@@ -174,6 +214,10 @@
         this._majRoute();
       },
 
+      /**
+       * Navigue vers la fiche active.
+       * @param {Event} [e]
+       */
       allerFiche(e) {
         if (e) {
           e.preventDefault();
@@ -188,6 +232,11 @@
         this._majRoute();
       },
 
+      /**
+       * Ouvre la fiche d'un resultat ou d'une carte de comparaison.
+       * @param {Object} item
+       * @returns {Promise<void>}
+       */
       async _ouvrirFormation(item) {
         const code = item && (item.cod_aff_form || item.id);
         if (!code) {

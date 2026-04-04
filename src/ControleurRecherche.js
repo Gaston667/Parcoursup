@@ -2,6 +2,18 @@ import DepotFormation from "./model/DepotFormation.js";
 
 const TAILLE_PAGE = 20;
 
+/**
+ * Cree l'etat vide de la recherche.
+ * @returns {{
+ * message: string,
+ * results: Array,
+ * totalCount: number,
+ * currentPage: number,
+ * totalPages: number,
+ * errorMessage: string,
+ * loading: boolean
+ * }}
+ */
 function creerEtatVide() {
   return {
     message: "",
@@ -17,14 +29,31 @@ function creerEtatVide() {
 export default {
   creerEtatInitial: creerEtatVide,
 
+  /**
+   * Nettoie le texte de recherche.
+   * @param {string} texte
+   * @returns {string}
+   */
   nettoyerTexte(texte) {
     return (texte || "").trim();
   },
 
+  /**
+   * Verifie si un changement de page est autorise.
+   * @param {Object} etat
+   * @param {number} page
+   * @returns {boolean}
+   */
   peutChangerPage(etat, page) {
     return !etat.loading && !!etat.message && page >= 1 && page <= etat.totalPages;
   },
 
+  /**
+   * Recherche les formations pour une page donnee.
+   * @param {string} texte
+   * @param {number} page
+   * @returns {Promise<Object>}
+   */
   async rechercher(texte, page = 1) {
     const requete = this.nettoyerTexte(texte);
 

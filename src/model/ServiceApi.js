@@ -2,10 +2,21 @@ const URL_API =
   "https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-parcoursup/records";
 
 export default {
+  /**
+   * Nettoie une valeur pour l'injecter en securite dans un filtre Opendata.
+   * @param {string|number|null|undefined} valeur
+   * @returns {string}
+   */
   nettoyerValeur(valeur) {
     return String(valeur || "").trim().replace(/'/g, "''");
   },
 
+  /**
+   * Execute une requete HTTP et retourne le JSON.
+   * @param {string} url
+   * @returns {Promise<Object>}
+   * @throws {Error}
+   */
   async recupererJson(url) {
     const response = await fetch(url);
 
@@ -16,6 +27,13 @@ export default {
     return await response.json();
   },
 
+  /**
+   * Recherche des formations par mot-cle avec pagination.
+   * @param {string} query
+   * @param {number} offset
+   * @param {number} limit
+   * @returns {Promise<{results: Array, totalCount: number}>}
+   */
   async chercherFormations(query, offset = 0, limit = 20) {
     const where = encodeURIComponent(`lib_for_voe_ins like "%${query}%"`);
     const requestUrl = `${URL_API}?limit=${limit}&offset=${offset}&where=${where}`;
@@ -27,6 +45,13 @@ export default {
     };
   },
 
+  /**
+   * Recupere l'historique annuel d'une formation entre startSession et l'annee courante.
+   * Pour une annee donnee, garde la ligne avec le plus grand nombre de voeux.
+   * @param {string|number} code
+   * @param {number} startSession
+   * @returns {Promise<Array>}
+   */
   async chercherHistorique(code, startSession = 2020) {
     const valeur = this.nettoyerValeur(code);
     if (!valeur) {
@@ -62,6 +87,11 @@ export default {
     return resultat;
   },
 
+  /**
+   * Recupere un enregistrement de formation a partir de son code.
+   * @param {string|number} code
+   * @returns {Promise<Object|null>}
+   */
   async chercherParCode(code) {
     const valeur = String(code || "").trim();
     if (!valeur) {

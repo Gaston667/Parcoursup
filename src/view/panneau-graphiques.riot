@@ -62,15 +62,30 @@
 
   <script>
     export default {
+      /**
+       * Retourne une valeur numerique affichable.
+       * @param {number|null|undefined} value
+       * @returns {number}
+       */
       _afficherValeur(value) {
         return value == null ? 0 : value;
       },
 
+      /**
+       * Calcule la taille de colonne Charts.css (entre 0 et 1).
+       * @param {number|null|undefined} value
+       * @returns {string}
+       */
       _tailleColonne(value) {
         const safeValue = value == null ? 0 : value;
         return `--size:${safeValue / 100}`;
       },
 
+      /**
+       * Calcule la hauteur CSS d'un segment de barre empilee.
+       * @param {number|null|undefined} value
+       * @returns {string}
+       */
       _hauteurSegment(value) {
         const safeValue = value == null ? 0 : value;
         return `height:${safeValue}%`;

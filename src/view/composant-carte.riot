@@ -6,17 +6,26 @@
 
   <script>
     export default {
+      /**
+       * Initialise la carte et affiche les marqueurs au premier rendu.
+       */
       onMounted() {
         this._initialiserCarte();
         this._afficherMarqueurs();
       },
 
+      /**
+       * Met a jour les marqueurs quand la liste de resultats change.
+       */
       onUpdated() {
         if (this.map) {
           this._afficherMarqueurs();
         }
       },
 
+      /**
+       * Detruit proprement l'instance Leaflet avant unmount.
+       */
       onBeforeUnmount() {
         if (this.map) {
           this.map.remove();
@@ -24,7 +33,9 @@
         }
       },
 
-      // Initialisation de la carte
+      /**
+       * Cree la carte Leaflet, le fond OSM et la couche de marqueurs.
+       */
       _initialiserCarte() {
         const mapElement = this.$(".map-container");
 
@@ -37,7 +48,9 @@
         this.markersLayer = L.layerGroup().addTo(this.map);
       },
 
-      // Rendu des marqueurs sur la carte
+      /**
+       * Affiche les marqueurs des formations geolocalisees et ajuste le cadrage.
+       */
       _afficherMarqueurs() {
         const formations = (this.props.results || []).filter(
           item =>

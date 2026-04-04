@@ -260,6 +260,9 @@
    <script>
     export default {
 
+      /**
+       * Ajoute la formation courante a la comparaison puis redirige vers la page compare.
+       */
       _ajouterComparaison() {
         if (!this.props.formation || !this.props.compareController) {
           return;

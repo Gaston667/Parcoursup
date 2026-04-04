@@ -1,4 +1,10 @@
 export default {
+  /**
+   * Transforme une ligne API en objet formation exploitable par les vues.
+   * @param {Object} donneeApi
+   * @param {Array} donneesHistoriques
+   * @returns {Object|null}
+   */
   depuisDonneesApi(donneeApi, donneesHistoriques = []) {
     if (!donneeApi) {
       return null;
@@ -94,6 +100,11 @@ export default {
     };
   },
 
+  /**
+   * Estime une moyenne au bac a partir de la repartition des mentions.
+   * @param {Object} donneeApi
+   * @returns {number|null}
+   */
   calculerMoyenneBac(donneeApi) {
     if (donneeApi.pct_sansmention == null) {
       return null;
@@ -108,6 +119,11 @@ export default {
     return Math.round((sommePonderee / 100) * 10) / 10;
   },
 
+  /**
+   * Construit la serie historique simplifiee pour l'affichage des graphiques.
+   * @param {Array} donneesHistoriques
+   * @returns {Array<{year: string|number, tauxAcces: number, mentionPassable: number, mentionAB: number, mentionB: number, mentionTB: number, mentionTBF: number}>}
+   */
   construireHistorique(donneesHistoriques) {
     if (!Array.isArray(donneesHistoriques)) {
       return [];
